@@ -348,6 +348,25 @@ body{min-height:100vh;min-height:100dvh}
 .chip,.tab{min-height:40px}
 .opt{min-height:44px;font-size:14px}
 .lesson{min-height:52px}
+
+/* v12 shot planner */
+.sec-tabs button{font-size:12px;padding:10px 2px;min-height:44px}
+.sp-h{font-size:15px;font-weight:800;margin-bottom:4px}
+.sp-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:10px;align-items:flex-start}
+.sp-n{width:30px;height:30px;border-radius:50%;background:rgba(59,130,246,.15);color:var(--primary);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sp-b{flex:1;min-width:0}
+.sp-b b{display:block;font-size:14px;line-height:1.5;word-break:break-word}
+.sp-b .tags{flex-wrap:wrap;margin-top:6px}
+.sp-b .tag.dur{color:var(--green)}
+.sp-nt{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.6;word-break:break-word}
+.sp-act{display:flex;flex-direction:column;gap:6px}
+.sp-act button{width:40px;height:40px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:14px;cursor:pointer;font-family:inherit}
+.sp-act button.del{color:#F87171;border-color:rgba(239,68,68,.4)}
+.sp-act button:disabled{opacity:.3}
+.sp-total{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sp-total .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 6px;text-align:center}
+.sp-total .stat.big b{color:var(--green)}
+.sp-empty{text-align:center;color:var(--muted);font-size:13px;margin-top:18px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -601,10 +620,11 @@ body{min-height:100vh;min-height:100dvh}
 <!-- ============ TOOLS (AI Director + Export calculator) ============ -->
 <section class="screen" id="s-tools">
   <h1 style="margin-top:8px">أدوات المونتاج ✨</h1>
-  <p class="sub">مساعد الخطة وحاسبة التصدير في مكان واحد</p>
+  <p class="sub">مساعد الخطة، حاسبة التصدير ومخطط اللقطات في مكان واحد</p>
   <div class="sec-tabs" id="tools-tabs">
-    <button class="on" data-p="dir" onclick="toolTab('dir')">🎬 مساعد المونتاج</button>
-    <button data-p="exp" onclick="toolTab('exp')">📤 إعدادات التصدير</button>
+    <button class="on" data-p="dir" onclick="toolTab('dir')">🎬 المساعد</button>
+    <button data-p="exp" onclick="toolTab('exp')">📤 التصدير</button>
+    <button data-p="shots" onclick="toolTab('shots')">🎞 مخطط اللقطات</button>
   </div>
 
   <!-- AI Director -->
@@ -674,6 +694,26 @@ body{min-height:100vh;min-height:100dvh}
     </div>
     <div id="ex-out"></div>
     <p class="note">الأرقام دي للتصدير بصيغة SDR عادية. مصدر كل رقم مكتوب تحته.</p>
+  </div>
+
+  <!-- Shot Planner -->
+  <div class="tpane" id="tp-shots">
+    <div class="form">
+      <h3 class="sp-h">مخطط اللقطات والمدة (Shot Planner)</h3>
+      <label for="sp-name">اسم أو وصف اللقطة</label>
+      <input id="sp-name" maxlength="80" placeholder="مثال: لقطة قريبة للمنتج" autocomplete="off">
+      <div class="row">
+        <div><label for="sp-dur">المدة بالثواني</label>
+        <input id="sp-dur" type="text" inputmode="decimal" value="3" autocomplete="off"></div>
+        <div><label for="sp-cut">نوع القص أو الانتقال</label>
+        <select id="sp-cut"></select></div>
+      </div>
+      <label for="sp-note">ملاحظة صوت أو حركة (اختياري)</label>
+      <input id="sp-note" maxlength="120" placeholder="مثال: ووش سريع + زووم خفيف" autocomplete="off">
+      <button class="btn block" onclick="spAdd()">➕ أضف اللقطة</button>
+    </div>
+    <div id="sp-out"></div>
+    <p class="note">الخطة بتتحفظ على جهازك تلقائياً، وبتدخل في النسخة الاحتياطية.</p>
   </div>
 </section>
 
@@ -747,7 +787,7 @@ function lessonIcon(s){return s==='done'?'✔️':s==='current'?'▶':LOCK}
 
 /* ===== state + LocalStorage ===== */
 const KEY='cutcraft.v7';
-const SEED=()=>({done:['b0_0','b0_1'],extra:[],tmpl:[],qp:0,days:[]});
+const SEED=()=>({done:['b0_0','b0_1'],extra:[],tmpl:[],qp:0,days:[],shots:[]});
 let ST=SEED();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.done)&&Array.isArray(o.extra)&&Array.isArray(o.tmpl))ST=o}}catch(e){}
 let SAVEFAIL=false;
@@ -907,7 +947,7 @@ function togglePlay(){
  playT=setInterval(()=>{playPct+=2;if(playPct>=100){playPct=100;stopPlay()}drawPlay()},400);
 }
 function refreshAll(){
- renderTracks('home-tracks',true);renderTracks('paths-tracks',false);updateStats();renderLib();renderAdmin();emojify(document.getElementById('app'));
+ spRender();renderTracks('home-tracks',true);renderTracks('paths-tracks',false);updateStats();renderLib();renderAdmin();emojify(document.getElementById('app'));
 }
 
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1629,6 +1669,85 @@ function pwaInit(){
 
 /* ---------- backup / restore (progress moves with you) ---------- */
 
+
+/* ---------- Shot Planner ---------- */
+const CUTS={cut:'قص مباشر (Cut)',fade:'تلاشي (Fade)',zoom:'زووم',slide:'انزلاق',glitch:'جلتش (Glitch)',whip:'حركة سريعة (Whip)',other:'تانية'};
+function spArr(){if(!Array.isArray(ST.shots))ST.shots=[];return ST.shots}
+function spNum(v){
+ const m={'٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9};
+ const t=String(v).trim().replace(/[٠-٩]/g,c=>m[c]).replace(/[٫,،]/g,'.');
+ if(!/^\d+(\.\d+)?$/.test(t))return NaN;
+ return Math.round(parseFloat(t)*10)/10;
+}
+function spSec(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function spMin(n){return (Math.round(n/60*100)/100).toString().replace('.',',')}
+function spClock(n){const t=Math.round(n);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function spTotal(){return Math.round(spArr().reduce((a,x)=>a+x.d,0)*10)/10}
+function spInitSel(){const e=document.getElementById('sp-cut');if(e&&!e.options.length)e.innerHTML=Object.keys(CUTS).map(k=>`<option value="${k}">${CUTS[k]}</option>`).join('')}
+function spAdd(){
+ const n=document.getElementById('sp-name').value.trim().replace(/\s+/g,' ').slice(0,80);
+ const d=spNum(document.getElementById('sp-dur').value);
+ const k=document.getElementById('sp-cut').value;
+ const note=document.getElementById('sp-note').value.trim().replace(/\s+/g,' ').slice(0,120);
+ if(!n){toast('اكتب اسم أو وصف اللقطة');return}
+ if(!(d>=0.5&&d<=3600)){toast('المدة لازم تكون من 0.5 لـ 3600 ثانية');return}
+ if(spArr().length>=200){toast('وصلت للحد الأقصى 200 لقطة');return}
+ spArr().push({id:'s'+Date.now()+Math.floor(Math.random()*1000),n,d,k:CUTS[k]?k:'other',note});
+ save();spRender();
+ document.getElementById('sp-name').value='';document.getElementById('sp-note').value='';
+ toast('اتضافت اللقطة');
+ const e=document.getElementById('sp-name');if(e&&e.focus)try{e.focus({preventScroll:true})}catch(_){}
+}
+function spDel(id){ST.shots=spArr().filter(x=>x.id!==id);save();spRender();toast('اتمسحت اللقطة')}
+function spMove(id,dir){
+ const a=spArr(),i=a.findIndex(x=>x.id===id),j=i+dir;
+ if(i<0||j<0||j>=a.length)return;
+ const t=a[i];a[i]=a[j];a[j]=t;save();spRender();
+}
+let spClearT=null;
+function spClear(){
+ const b=document.getElementById('sp-clear');
+ if(!spArr().length){toast('الجدول فاضي');return}
+ if(!spClearT){if(b)b.textContent='اضغط تاني للتأكيد';spClearT=setTimeout(()=>{spClearT=null;const x=document.getElementById('sp-clear');if(x)x.textContent='🗑 امسح الجدول'},3500);return}
+ clearTimeout(spClearT);spClearT=null;ST.shots=[];save();spRender();toast('اتمسح الجدول');
+}
+function spText(){
+ const a=spArr();let t=0;
+ const lines=['خطة اللقطات (CutCraft)',''];
+ a.forEach((x,i)=>{
+  lines.push((i+1)+') '+x.n+' | '+spSec(x.d)+' ث | '+CUTS[x.k]+' | يبدأ عند '+spClock(t));
+  if(x.note)lines.push('   ملاحظة: '+x.note);
+  t+=x.d;
+ });
+ const tot=spTotal();
+ lines.push('','عدد اللقطات: '+a.length,'إجمالي المدة: '+spSec(tot)+' ثانية ('+spClock(tot)+') = '+spMin(tot)+' دقيقة');
+ return lines.join('\n');
+}
+function spCopy(){
+ if(!spArr().length){toast('ضيف لقطات الأول');return}
+ copyText(spText()).then(ok=>toast(ok?'اتنسخت الخطة، الصقها في أي مكان':'النسخ مش متاح هنا، حدّد النص بإيدك'));
+}
+function spRender(){
+ spInitSel();
+ const el=document.getElementById('sp-out');if(!el)return;
+ const a=spArr();
+ if(!a.length){el.innerHTML='<p class="sp-empty">لسه مفيش لقطات.<br>ضيف أول لقطة من الفورم اللي فوق.</p>';return}
+ let t=0;
+ const items=a.map((x,i)=>{
+  const st=t;t+=x.d;
+  return `<div class="sp-item"><div class="sp-n">${i+1}</div><div class="sp-b"><b>${esc(x.n)}</b>
+   <div class="tags"><span class="tag dur">${spSec(x.d)} ث</span><span class="tag">${esc(CUTS[x.k]||CUTS.other)}</span><span class="tag">يبدأ ${spClock(st)}</span></div>
+   ${x.note?`<div class="sp-nt">🎧 ${esc(x.note)}</div>`:''}</div>
+   <div class="sp-act"><button onclick="spMove('${x.id}',-1)" aria-label="فوق" ${i===0?'disabled':''}>▲</button><button onclick="spMove('${x.id}',1)" aria-label="تحت" ${i===a.length-1?'disabled':''}>▼</button><button class="del" onclick="spDel('${x.id}')" aria-label="امسح">🗑</button></div></div>`;
+ }).join('');
+ const tot=spTotal();
+ el.innerHTML=`<div class="sp-total">
+   <div class="stat big"><b>${spSec(tot)}</b><span>ثانية</span></div>
+   <div class="stat"><b>${spMin(tot)}</b><span>دقيقة (${spClock(tot)})</span></div>
+   <div class="stat"><b>${a.length}</b><span>لقطة</span></div></div>${items}
+  <div class="btn-row"><button class="btn" onclick="spCopy()">📋 انسخ الخطة</button><button class="btn ghost danger" id="sp-clear" onclick="spClear()">🗑 امسح الجدول</button></div>`;
+ emojify(el);
+}
 function cleanState(o){
  if(!(o&&typeof o==='object'&&Array.isArray(o.done)))return null;
  const S=SEED();
@@ -1638,6 +1757,7 @@ function cleanState(o){
  S.done=o.done.filter(x=>typeof x==='string'&&ids.has(x));
  S.extra=ex;
  S.tmpl=(Array.isArray(o.tmpl)?o.tmpl:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string'&&x.n.trim()).map(x=>({id:x.id.slice(0,40),n:x.n.slice(0,40),m:String(x.m||'قالب مخصص').slice(0,50),g:(Number.isInteger(x.g)&&x.g>=0&&x.g<GRADS.length)?x.g:0,i:(Number.isInteger(x.i)&&x.i>=0&&x.i<ICS.length)?x.i:0}));
+ S.shots=(Array.isArray(o.shots)?o.shots:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string'&&x.n.trim()&&+x.d>=0.5&&+x.d<=3600).slice(0,200).map(x=>({id:x.id.slice(0,40),n:x.n.trim().slice(0,80),d:Math.round(+x.d*10)/10,k:CUTS[x.k]?x.k:'other',note:String(x.note||'').slice(0,120)}));
  S.qp=Math.max(0,Math.min(100000,Math.round(+o.qp||0)));
  S.days=(Array.isArray(o.days)?o.days:[]).filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-60);
  if(o.dir&&typeof o.dir==='object')S.dir=o.dir;
