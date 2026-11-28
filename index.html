@@ -525,6 +525,50 @@ html.light{--bg:#F4F5F7;--bg2:#fff;--card:#fff;--card2:#EEF0F4;--text:#14161B;--
 html.light body,html.light #s-hub,html.light #s-chat,html.light #s-proj{background:#F4F5F7}
 html.light .hc,html.light .hub-box,html.light .hub-ex button,html.light .hub-row button,html.light .cm.b{background:#fff;border-color:#D8DCE3}
 html.light .hub-in,html.light .hub-chips button,html.light .hub-tg,html.light .chat-bar .hub-in{background:#fff;border-color:#D8DCE3;color:#14161B}
+
+.cm-bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.cm-bs .cm-b{margin-top:0}
+.cm small{color:var(--muted)}
+
+/* v19 pro editor */
+.ed-hd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.ed-hb{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--text);font-size:26px;cursor:pointer;font-family:inherit;line-height:1}
+.ed-hm{display:flex;flex-direction:column}.ed-hm b{font-size:17px}.ed-hm small{color:var(--muted);font-size:12px}
+.ed-exp{margin-right:auto;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#1c1204;border:none;font-family:inherit;font-weight:800;font-size:14px;border-radius:12px;padding:10px 22px;cursor:pointer}
+#s-edit .ed-ph{background:#FBBF24!important}
+.ed-ctl{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:2px 0 6px}
+.ed-ctl button{flex:0 0 auto;min-width:40px;height:38px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;padding:0 10px;position:relative}
+.ed-ctl button.kf{color:#FBBF24;border-color:rgba(251,191,36,.5)}
+.ed-ctl button.tx{font-size:12.5px;background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.45)}
+.ed-ctl i{font-style:normal;position:absolute;top:-4px;left:-2px;background:#FBBF24;color:#1c1204;font-size:10px;border-radius:8px;padding:0 5px}
+.ed-sel{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:4px 0 8px}
+.ed-sel span{color:var(--muted);font-size:12px;flex:0 0 auto}
+.ed-sel button{flex:0 0 auto;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.45);color:var(--text);font-family:inherit;font-weight:700;font-size:12.5px;border-radius:10px;padding:8px 12px;cursor:pointer}
+.ed-tools{position:sticky;bottom:78px;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin-top:10px;background:rgba(14,15,19,.94);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.ed-tools button{flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--text);font-family:inherit;cursor:pointer}
+.ed-tools button span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ed-tools button.ai span{background:linear-gradient(#17141f,#17141f) padding-box,conic-gradient(#3B82F6,#10B981,#EC4899,#3B82F6) border-box;border:3px solid transparent}
+.ed-tools small{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.3}.ed-tools em{display:block;font-style:normal;color:#FBBF24;font-size:9.5px}
+.ed-sheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.ed-sh{background:#171A21;border:1px solid var(--border);border-radius:20px 20px 0 0;padding:16px;width:100%;max-width:430px;max-height:86vh;overflow-y:auto}
+.ed-shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ed-shh b{font-size:16px}.ed-shh button{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer}
+.soon{background:rgba(251,191,36,.2);color:#FBBF24;border-radius:8px;font-size:11px;padding:2px 8px;margin-right:6px}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.stk button{font-size:28px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 0;cursor:pointer}
+.ed-start{position:fixed;inset:0;z-index:65;background:rgba(8,9,12,.82);display:flex;align-items:flex-end;justify-content:center}
+.ed-st{position:relative;background:linear-gradient(180deg,#1b1526,#14161C 40%);border:1px solid var(--border);border-radius:24px 24px 0 0;padding:20px 16px 90px;width:100%;max-width:430px;max-height:92vh;overflow-y:auto}
+.ed-st h2{font-size:21px;margin:4px 0 8px}.ed-st h3{font-size:15px;margin:16px 0 8px}
+.ed-stx{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.08);border:none;color:var(--text);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.ed-badge{display:inline-block;background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.5);color:#34D399;font-weight:800;font-size:12.5px;border-radius:10px;padding:5px 10px}
+.ed-sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ed-sg div{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px}.ed-sg span{font-size:20px}.ed-sg b{font-size:12.5px}
+.ed-sa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ed-sa button{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:var(--text);border-radius:14px;padding:10px 4px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+.ed-sa button.on{border-color:#FBBF24;background:rgba(251,191,36,.12)}.ed-sa small{font-size:10.5px;color:var(--muted)}
+.ed-gold{position:sticky;bottom:0;display:block;width:100%;margin-top:18px;background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#1c1204;border:none;font-family:inherit;font-weight:800;font-size:16px;border-radius:16px;padding:15px;cursor:pointer}
+.cap-note{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.4);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.7;margin-bottom:10px}
+.cap-note.warn{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.5)}
+#cap-mic.rec{background:#B91C1C}
+.ed-sh textarea,.ed-sh select{width:100%;background:#0E0F13;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px;font-family:inherit;font-size:14px}
+.chip.on{border-color:#FBBF24;background:rgba(251,191,36,.15)}
 </style>
 </head>
 <body>
@@ -3951,21 +3995,19 @@ function hubBuild(){
  <div class="hub-top"><div class="hub-brand"><span class="hub-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="#fff"/></svg></span><b>اخوك سيحا للمونتاج</b></div><div class="hub-hb"><button class="hub-tg" id="hub-theme" onclick="themeToggle()" aria-label="الوضع">☀️</button><button class="hub-login" onclick="go('account')">دخول</button></div></div>
  <div class="hub-me"><img class="hub-av" alt="سيحا" src="data:image/jpeg;base64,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"><div><p class="hub-hi">${hubGreet()} 👋</p><h1 class="hub-h">يلا نعمل فيديو يبهر</h1></div></div>
  <div class="hub-cards">
-  <button class="hc hc-ai" onclick="hubAssist()"><span class="hc-badge">أوامر سريعة</span><span class="hc-ico ring">✨</span><b>مساعد CutCraft<br>يجهزلك الفيديو</b><small>اختار ستايل وضيف فيديوهاتك، وهو يطبّق الانتقالات والفلتر والعنوان.</small><span class="hc-go">ابدأ ✨</span></button>
+  <button class="hc hc-ai" onclick="hubAssist()"><span class="hc-badge">مساعد مجاني</span><span class="hc-ico ring">✨</span><b>مساعد CutCraft<br>يمنتجلك بالأوامر</b><small>اكتبله بالمصري وهو ينفّذ على الفيديو: قص، زوم، كابشن، ألوان، صوت وغيرها.</small><span class="hc-go">اطلب ✨</span></button>
   <button class="hc hc-man" onclick="hubManual()"><span class="hc-badge g">مجاني</span><span class="hc-ico gold">✂</span><b>مونتاج بنفسك</b><small>كل أدوات المونتاج في إيدك.</small><span class="hc-go gold">▶ ابدأ</span></button>
  </div>
  <div class="hub-box"><h3>✨ مونتاج كامل بالكلام</h3>
-  <div class="hub-in"><input id="hub-q" placeholder="اكتب أمر: قص، زووم، كابشن..." autocomplete="off" onkeydown="if(event.key==='Enter')hubCmd()"><button onclick="hubCmd()" aria-label="نفّذ">‹</button></div>
+  <div class="hub-in"><input id="hub-q" placeholder="مثال: زوم 150% وكابشن &quot;أهلا&quot;" autocomplete="off" onkeydown="if(event.key==='Enter')hubCmd()"><button onclick="hubCmd()" aria-label="نفّذ">‹</button></div>
   <div class="hub-chips">${HUBKEYS.map(k=>`<button onclick="hubQuick('${k[0]}')">${k[2]} ${k[1]}</button>`).join('')}</div>
-  <p class="hub-note" id="hub-note">ده مش ذكاء اصطناعي: بيفهم كلمات أوامر معينة وبينفّذها فعلاً على مشروعك. مفيش فهم للكلام الحر.</p>
+  <p class="hub-note" id="hub-note">مساعد مدمج مجاني 100% بيشتغل على موبايلك من غير إنترنت. بيفهم أوامر المونتاج بالمصري (مع أخطاء كتابة وأرقام) وبينفّذها فعلاً. مش ذكاء اصطناعي ومبيفهمش كلام حر.</p>
  </div>
  <div class="hub-notif"><span>🔔</span><div><b>فعّل التنبيهات</b><small id="hub-notif-t">${notifText()}</small></div><button onclick="notifEnable()">فعّل</button></div>
  <h3 class="hub-sec">شوف المساعد بيعمل إيه</h3>
  <div class="hub-ex">${CHATEX.slice(0,4).map((t,k)=>`<button onclick="chatRun(CHATEX[${k}])">${esc17(t)}<small>جرّبه ←</small></button>`).join('')}</div>
  <div id="hub-last"></div>
- <h3 class="hub-sec">قوالب سريعة على فيديوهاتك</h3>
- <div class="hub-row">${EPRE.map(p=>`<button onclick="hubPreset('${p.id}')"><b>${p.n}</b><small>${p.txt||'نضيف'}</small></button>`).join('')}</div>
- <div class="hub-links"><button onclick="edDiag()">🛠 فحص الجهاز</button><button onclick="go('home')">📚 الدروس</button><button onclick="go('tools');toolTab('tpl')">🎞 استوديو القوالب المتحركة</button></div>
+ <div class="hub-links"><button onclick="edDiag()">🛠 فحص الجهاز</button><button onclick="go('edit');edTab('pre')">🗂 قوالب جاهزة</button><button onclick="go('home')">📚 الدروس</button><button onclick="go('tools');toolTab('tpl')">🎞 استوديو القوالب المتحركة</button></div>
  </div>`;
  emojify&&emojify(s);
  pjGet('__edit').then(r=>{const n=r&&r.e&&r.e.clips&&r.e.clips.length;const b=document.getElementById('hub-last');if(b&&n)b.innerHTML=`<button class="hub-last" onclick="hubManual()"><span>📁</span><div><b>كمّل آخر مشروع</b><small>${n} مقطع · محفوظ على جهازك</small></div><i>‹</i></button>`}).catch(()=>{});
@@ -3987,7 +4029,6 @@ go=function(name,fromPop){if(name==='hub')E.pendPre=null;_go17(name,fromPop);if(
 
 /* ---------- v17b: chat, projects, theme, notifications ---------- */
 const CHATEX=['زوّد زووم وحط كابشن "أهلا بيكم"','خلّي الألوان سينمائي','ضيف موشن جلتش','اكتم الصوت','قسّم المقطع'];
-let CHATLOG=[];
 function esc17(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function chatBuild(){
  const s=document.getElementById('s-chat');if(!s)return;
@@ -4052,6 +4093,365 @@ async function notifEnable(){
  const e=document.getElementById('hub-notif-t');if(e)e.textContent=notifText()
 }
 function notifShow(t,b){try{if(notifState()!=='granted')return;if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png'})).catch(()=>new Notification(t,{body:b}))}else new Notification(t,{body:b})}catch(e){}}
+
+/* ---------- v18: on-device Egyptian-Arabic assistant (rules, no AI, no network) ---------- */
+function nz(s){s=String(s==null?'':s).replace(/٪/g,'%').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ئ/g,'ي').replace(/ؤ/g,'و').toLowerCase();return s.replace(/([\u0621-\u064Aa-z])\1+/g,'$1')}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i]}for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function nzl(s){return s.split(/\s+/).filter(Boolean).map(nz)}
+const KWI=[
+ ['undo',nzl('تراجع ارجع الغي الغاء رجع رجعه undo')],
+ ['split',nzl('قص قطع قسم شق قصي')],
+ ['zoom',nzl('زوم تقريب')],
+ ['motion',nzl('موشن حركه اهتزاز مؤثر تاثير غبش ضبابي vhs فينييت')],
+ ['caption',nzl('كابشن كابتشن نص نصوص عنوان كتابه اكتب ترجمه')],
+ ['color',nzl('لون الوان فلتر فلاتر سطوع اضاءه تباين تشبع')],
+ ['sound',nzl('صوت مزيكا موسيقي اغنيه كتم اكتم سكت واطي وطي عالي')],
+ ['speed',nzl('سرعه تسريع بطيء بطي سريع')],
+ ['transition',nzl('انتقال انتقالات transition')],
+ ['ratio',nzl('مقاس نسبه ابعاد')],
+ ['preset',nzl('قالب قوالب ستايل')],
+ ['delete',nzl('امسح احذف شيل ازل مسح احذفلي')],
+ ['export',nzl('تصدير صدر نزل نزلي export')],
+];
+const FLTV={'حيوي':1,'دافي':2,'بارد':3,'اسود':4,'سينمائي':5,'قديم':6,'ناعم':7,'درامي':8,'طبيعي':0},FXV={'هزه':'shake','نبض':'pulse','جلتش':'glitch','glitch':'glitch','vhs':'vhs','فينييت':'vig','غبش':'blur','ضبابي':'blur'},TRV={'تلاشي':'fade','انزلاق':'slide','زوم':'zoom','مسح':'wipe','لف':'spin','جلتش':'glitch','فلاش':'flash','بدون':'none'},ARV={'يوتيوب':'16:9','عرضي':'16:9','مربع':'1:1','طولي':'9:16','ستوري':'9:16','ريلز':'9:16','تيك':'9:16','انستا':'4:5','انستجرام':'4:5'},PREV={'سينمائي':'cine','ذكريات':'mem','جلتش':'glt','عيد':'bday','ميلاد':'bday','خروجه':'out','شله':'out','نضيف':'clean','ريلز':'reels','سريع':'reels'};
+function nzmap(o){const r={};Object.keys(o).forEach(k=>r[nz(k)]=o[k]);return r}
+const FLTVn=nzmap(FLTV),FXVn=nzmap(FXV),TRVn=nzmap(TRV),ARVn=nzmap(ARV),PREVn=nzmap(PREV);
+function chVariants(t){const o=new Set([t]),pre=['وال','بال','لل','ال','و','ب','ل','ف','ك'],suf=['ها','هم','ه','ي','وا','لي','ني'];const base=[t];pre.forEach(p=>{if(t.startsWith(p)&&t.length>p.length+1)base.push(t.slice(p.length))});base.forEach(b=>{o.add(b);suf.forEach(s=>{if(b.endsWith(s)&&b.length>s.length+1)o.add(b.slice(0,-s.length))})});const vp=['ا','ت','ي','ن'];base.slice().forEach(b=>{vp.forEach(p=>{if(b.startsWith(p)&&b.length>p.length+1)o.add(b.slice(p.length))})});return[...o]}
+function tkm(t,kw,fz){return chVariants(t).some(v=>fz?(kw.length>=5&&v.length>=5&&v[0]===kw[0]&&lev(v,kw)<=(kw.length>=7?2:1)):(v===kw||(kw.length>=3&&v.length>kw.length&&v.startsWith(kw)&&v.length-kw.length<=2)))}
+const STOP=/^(ال)?(اضافه|اضف|اضيف|ضيف|عايز|عاوز|ممكن|لو|سمحت|بس|كده|دلوقتي|خلي|خلص)$/;
+const ORD=/^(ال)?(اول|اولي|تاني|ثاني|تالت|ثالث|رابع|اخر|اخير|اخيره)$/;
+function tkIntent(t){if(ORD.test(t)||STOP.test(t))return null;for(const fz of[0,1])for(const[i,l]of KWI)if(l.some(k=>tkm(t,k,fz)))return i;return null}
+function tkVal(map,t){for(const fz of[0,1])for(const k in map)if(tkm(t,k,fz))return map[k];return undefined}
+function segVal(map,toks){for(const t of toks){const v=tkVal(map,t);if(v!==undefined)return v}return undefined}
+let CHATLOG=[],PEND=null,CUNDO=[];
+try{CHATLOG=JSON.parse(localStorage.getItem('cc.chat18')||'[]').filter(m=>m&&typeof m.h==='string').slice(-80)}catch(e){}
+function esc17a(s){return esc17(s).replace(/"/g,'&quot;')}
+function chatSave(){try{localStorage.setItem('cc.chat18',JSON.stringify(CHATLOG.slice(-80)))}catch(e){}}
+function chatAdd(r,h,b){CHATLOG.push({r,h,b:b||null});if(CHATLOG.length>80)CHATLOG.shift();chatSave();chatDraw()}
+function chatSum(){const T=E.clips.length?edPlan().T:0;return E.clips.length?`المشروع: ${E.clips.length} مقطع، حوالي ${T.toFixed(1)} ثانية، ${E.texts.length} نص${E.music?'، فيه مزيكا':''}.`:'المشروع فاضي لسه.'}
+function chatSug(){const s=[];const has=E.clips.length>0;
+ if(!has){s.push('ضيف فيديو','قالب سينمائي','إيه اللي بتفهمه؟');return s}
+ if(!E.texts.length)s.push('كابشن "اكتب هنا"');
+ if(E.clips.every(c=>!c.flt))s.push('ألوان سينمائي');
+ if(E.clips.every(c=>c.fx==='none'))s.push('موشن نبض');
+ if(E.clips.length>1&&E.clips.every(c=>c.tr==='none'||!c.tr))s.push('انتقال تلاشي');
+ if(!E.music)s.push('ضيف مزيكا');
+ s.push('زوم 120%','قص عند 2 ثانية','تراجع','صدّر الفيديو');return s.slice(0,5)}
+function chatBuild(){const s=document.getElementById('s-chat');if(!s)return;
+ s.innerHTML=`<div class="hub chat"><div class="hub-top"><div class="hub-brand"><span class="hub-logo">💬</span><b>مساعد CutCraft</b></div><div class="hub-hb"><button class="hub-tg" onclick="chatRun('تراجع')" aria-label="تراجع">↩</button><button class="hub-tg" onclick="chatClear()" aria-label="مسح المحادثة">🗑</button></div></div>
+ <p class="hub-note" id="chat-note" style="margin-top:6px">مساعد مدمج جوه التطبيق، مجاني 100% وبيشتغل على موبايلك من غير إنترنت ولا مفاتيح. بيفهم عامية مصرية بصياغات كتير وأخطاء كتابة بسيطة وأرقام، وبينفّذ على مشروعك. <b>مش ذكاء اصطناعي</b>: مبيألفش ومبيفهمش أي كلام. اضغط "إيه اللي بتفهمه؟" تشوف القايمة.</p>
+ <div id="chat-log" class="chat-log"></div><div class="hub-chips" id="chat-ex"></div>
+ <div class="chat-bar"><div class="hub-in"><input id="chat-q" placeholder="اكتب أمر: زوم 150% وكابشن &quot;أهلا&quot;" autocomplete="off" onkeydown="if(event.key==='Enter')chatSend()"><button onclick="chatSend()" aria-label="ابعت">‹</button></div></div></div>`;chatDraw()}
+function chatDraw(){const l=document.getElementById('chat-log');if(!l)return;
+ if(!CHATLOG.length)CHATLOG=[{r:'b',h:'أهلاً يا باشا 👋 أنا مساعد CutCraft. قولي عايز إيه بالمصري وأنا أنفّذه على الفيديو. مثلاً: <b>زوم 150%</b> أو <b>قص عند 3 ثواني</b> أو <b>كابشن "أهلا"</b>.',b:['إيه اللي بتفهمه؟']}];
+ l.innerHTML=CHATLOG.map((m,mi)=>`<div class="cm ${m.r}">${m.h}${m.b&&mi===CHATLOG.length-1?`<div class="cm-bs">${m.b.map(x=>`<button class="cm-b" data-q="${esc17a(x)}" onclick="chatRun(this.dataset.q)">${esc17(x)}</button>`).join('')}</div>`:''}</div>`).join('');
+ const ex=document.getElementById('chat-ex');if(ex)ex.innerHTML=chatSug().map(x=>`<button data-q="${esc17a(x)}" onclick="chatRun(this.dataset.q)">${esc17(x)}</button>`).join('');
+ l.scrollTop=l.scrollHeight}
+function chatClear(){CHATLOG=[];PEND=null;try{localStorage.removeItem('cc.chat18')}catch(e){}chatDraw();toast('اتمسحت المحادثة')}
+function chatSend(){const i=document.getElementById('chat-q');const q=(i.value||'').trim();if(!q)return;i.value='';chatRun(q)}
+function chatSnap(){return{clips:E.clips.map(c=>[c,Object.assign({},c)]),texts:JSON.parse(JSON.stringify(E.texts)),ar:E.ar,bars:E.bars,mvol:E.mvol}}
+function chatRestore(sn){E.clips=sn.clips.map(a=>Object.assign(a[0],a[1]));E.texts=sn.texts;E.bars=sn.bars;E.mvol=sn.mvol;E.tsel=-1;E.sel=Math.max(0,Math.min(E.sel,E.clips.length-1));if(E.ar!==sn.ar)edAr(sn.ar);edChanged();edBuild();edGo(Math.min(E.t,E.clips.length?edPlan().T:0))}
+function chatHelp(){return 'اللي بفهمه ('+'بصياغات مختلفة):<br>✂ <b>قص</b>: "قص" أو "قص عند 3 ثواني" أو "قص في النص"<br>🔍 <b>زوم</b>: "زوم 150%" أو "زوم تدريجي"<br>🎬 <b>موشن</b>: هزة، نبض، جلتش، VHS، فينييت، غبش<br>🔤 <b>كابشن</b>: كابشن "النص" / غيّر الكابشن "نص جديد" / امسح الكابشن<br>🎨 <b>ألوان</b>: سينمائي، دافي، بارد، أبيض وأسود، حيوي، قديم، ناعم، درامي، وسطوع 120 / تباين / تشبع<br>🔊 <b>صوت</b>: اكتم، وطّي 40%، ارفع، مزيكا<br>⏩ <b>سرعة</b>: "سرعة 2x" أو "بطّأ"<br>🔀 <b>انتقال</b>: تلاشي، انزلاق، زوم، مسح، لف، فلاش<br>📐 <b>مقاس</b>: ريلز، يوتيوب، مربع<br>🗂 <b>قالب</b> + اسمه، <b>امسح</b> مقطع/كابشن/موشن، <b>تراجع</b>، <b>صدّر</b><br>تقدر تكتب أكتر من أمر في جملة. "المقطع التاني" / "رقم 3" / "الأخير" بيحدد مقطع، من غيرها بيتطبق على الكل.<br><small>مبفهمش كلام حر زي "اعمل فيديو عن القطط". ده منطق مدمج مش ذكاء اصطناعي.</small>'}
+function chatAsk(h,btn,pend){PEND=pend;return{ask:{h,btn}}}
+async function chatRun(q){
+ q=String(q||'').trim();if(!q)return;if(!document.getElementById('s-chat').classList.contains('active'))go('chat');
+ chatAdd('u',esc17(q));
+ try{const r=await chatExec(q);chatAdd('b',r.h,r.b)}catch(e){chatAdd('b','حصلت مشكلة وأنا بنفّذ: '+esc17(e&&e.message||e))}
+}
+function chatSegs(q){
+ const quotes=[];let w=q.replace(/["“”«»]([^"“”«»]+)["“”«»]/g,(m,a)=>{quotes.push(a.trim());return' qx'+String.fromCharCode(96+quotes.length)+'x '});
+ const toks=nz(w).replace(/([\u0621-\u064A])(\d)/g,'$1 $2').replace(/(\d)([\u0621-\u064A])/g,'$1 $2').replace(/[^\u0621-\u064Aa-z0-9%.]/g,' ').split(/\s+/).filter(Boolean).map(t=>/^\d/.test(t)?t.replace(/\.$/,''):t.replace(/\.+/g,''));
+ const segs=[];let cur=null,pre=[];
+ const CLIPW=['مقطع','مشهد','كليب','رقم'];
+ for(let i=0;i<toks.length;i++){const t=toks[i];let it=tkIntent(t);
+  if(cur&&cur.intent==='delete'&&!cur.obj&&it&&it!=='delete'&&it!=='undo'){cur.obj=it;continue}
+  if(cur&&cur.intent==='transition'&&tkVal(TRVn,t)!==undefined)it=null;
+  if(cur&&cur.intent==='split'&&/^(ال)?(نص|منتصف)$/.test(t))it=null;
+  if(cur&&cur.intent==='preset'&&tkVal(PREVn,t)!==undefined&&it!=='preset')it=null;
+  if(cur&&cur.intent==='sound'&&/^(ال)?نص$/.test(t))it=null;
+  if(it==='caption'&&cur&&cur.intent==='delete')it=null;
+  if(!it&&cur&&!['preset','transition','delete'].includes(cur.intent)&&!/^qx[a-z]x$/.test(t)){const ex=m=>Object.keys(m).some(k=>tkm(t,k,0));if(cur.intent!=='motion'&&ex(FXVn))it='motion';else if(cur.intent!=='color'&&['سينمائي','دافي','بارد','حيوي','اسود','درامي'].some(k=>tkm(t,nz(k),0)))it='color'}
+  if(it&&cur&&it===cur.intent&&cur.toks.length<=1&&cur.intent!=='split'){cur.toks.push(t)}
+  else if(it){cur={intent:it,toks:[t],quotes:[],obj:null};segs.push(cur)}
+  else{(cur?cur.toks:pre).push(t)}
+  const mq=/^qx([a-z])x$/.exec(t);if(mq&&cur)cur.quotes.push(quotes[mq[1].charCodeAt(0)-97]);
+ }
+ segs.forEach(s=>s.pre=pre);return{segs,pre,quotes,toks,w}}
+function chatTarget(seg){const T=seg.toks;let idx=null;const L=E.clips.length;
+ for(let i=0;i<T.length;i++){const t=T[i];
+  if(['مقطع','مشهد','كليب','رقم'].includes(t)&&/^\d+$/.test(T[i+1]||'')){idx=+T[i+1]-1;T[i+1]='_';}
+  else if(/^(ال)?(اول|اولي|اولاني)$/.test(t))idx=0;else if(/^(ال)?(تاني|ثاني)$/.test(t))idx=1;else if(/^(ال)?(تالت|ثالث)$/.test(t))idx=2;else if(/^(ال)?(رابع)$/.test(t))idx=3;else if(/^(ال)?(اخر|اخير|اخيره)$/.test(t))idx=L-1}
+ if(idx!==null&&(idx<0||idx>=L))return{bad:true,idx};return{idx}}
+function chatNums(seg){const T=seg.toks,out=[];for(let i=0;i<T.length;i++){const m=/^(\d+(?:\.\d+)?)(%|x|s|ث)?$/.exec(T[i]);if(!m)continue;let u=m[2]||'',nx=T[i+1]||'';
+  if(!u){if(nx==='%'||/^(ب|ف)?(ال)?ميه$/.test(nx)||(nx==='في'&&/^(ال)?ميه$/.test(T[i+2]||'')))u='%';else if(/^(ثانيه|ثواني|ثانيتين|ث|sec|s)$/.test(nx))u='s';else if(/^(x|ضعف|مره|مرات)$/.test(nx))u='x'}
+  if(u==='ث')u='s';out.push({n:+m[1],u})}return out}
+function chatClipsFor(seg,tg){return tg.idx===null||tg.idx===undefined?E.clips:[E.clips[tg.idx]]}
+function chatDescT(tg){return tg.idx===null||tg.idx===undefined?'على كل المقاطع':'على المقطع '+(tg.idx+1)}
+async function chatExec(q){
+ const n0=nz(q);
+ if(/^(اهلا|ازيك|سلام|مرحبا|هاي|صباح|مساء|هلا)/.test(n0)&&n0.split(' ').length<=4)return{h:'أهلاً بيك يا باشا 👋 '+chatSum()+' قولي نعمل إيه.',b:chatSug().slice(0,3)};
+ if(/^(شكرا|تسلم|متشكر|ميرسي|جزاك)/.test(n0))return{h:'العفو يا غالي 🤝 أنا موجود لو احتجت حاجة.'};
+ const P=chatSegs(q);let segs=P.segs;
+ if(PEND){const pd=PEND;const ev=pd.kind==='color'?FLTVn:pd.kind==='motion'?FXVn:pd.kind==='transition'?TRVn:pd.kind==='ratio'?ARVn:pd.kind==='preset'?PREVn:null;
+  const val=ev&&P.toks.some(t=>tkVal(ev,t)!==undefined),num=/^\d/.test(P.toks[0]||'')&&P.toks.length<=2;
+  if(pd.kind==='zoom'&&P.toks.some(t=>tkm(t,'تدريجي'))){PEND=null;return chatExec('زوم تدريجي')}
+  if(val||num&&['zoom','speed','sound'].includes(pd.kind)||(pd.kind==='caption'&&!segs.length)||(pd.kind==='delete'&&!segs.length)&&P.toks.length){PEND=null;const pre={zoom:'زوم',motion:'موشن',color:'الوان',transition:'انتقال',ratio:'مقاس',speed:'سرعه',preset:'قالب',sound:'صوت',delete:'امسح'}[pd.kind];
+   if(pd.kind==='caption')return chatExec('كابشن "'+q.replace(/"/g,'')+'"');return chatExec(pre+' '+q)}
+  PEND=null}
+ if(!segs.length){
+  if(/(ضيف|اضف|استورد|حمل|اختار|ارفع|رفع).*(فيديو|صور|صوره|ملف|مقطع|مقاطع)/.test(n0)||/^(ضيف|اضف)\s*(فيديو|صور)/.test(n0)){try{document.getElementById('ed-file').click()}catch(e){}return{h:'فتحتلك اختيار الملفات. اختار الفيديوهات أو الصور من موبايلك وبعدها ارجع قولي نعمل إيه.'}}
+  if(/(ايه|اي|وايه).*(بتفهم|تعمل|تقدر|الاوامر|اوامر)|اوامر|help|ساعد|مساعده|ازاي استخدم|بتعمل ايه/.test(n0))return{h:chatHelp(),b:chatSug().slice(0,3)};
+  if(/اقترح|افكار|نصيح|اعمل ايه|اعمل اي|ابدا منين|ابدا ازاي|ايه رايك|حالة|ملخص|المشروع/.test(n0)){const sg=chatSug();return{h:chatSum()+'<br>اقتراحاتي للمشروع ده دلوقتي، جرّب واحد:',b:sg.slice(0,4)}}
+  const v=segVal(FLTVn,P.toks);if(v!==undefined)return chatExec('الوان '+q);const fx=segVal(FXVn,P.toks);if(fx!==undefined)return chatExec('موشن '+q);
+  let best=null;P.toks.forEach(t=>{if(t.length<4||/^\d/.test(t)||/^qx[a-z]x$/.test(t))return;KWI.forEach(([i,l])=>l.forEach(k=>{if(k.length>=3){const d=lev(t,k);if(d<=2&&(!best||d<best.d))best={d,k,i}}}))});
+  const ex={split:'قص',zoom:'زوم 150%',motion:'موشن نبض',caption:'كابشن "اكتب هنا"',color:'ألوان سينمائي',sound:'اكتم الصوت',speed:'سرعة 2x',transition:'انتقال تلاشي',ratio:'مقاس ريلز',preset:'قالب سينمائي',delete:'امسح الكابشن',export:'صدّر الفيديو',undo:'تراجع'};
+  return{h:'مفهمتش "'+esc17(q.slice(0,40))+'". أنا مساعد بالقواعد مش ذكاء اصطناعي، بفهم أوامر المونتاج المحددة بس.'+(best?'<br>قصدك <b>'+esc17(ex[best.i])+'</b>؟':''),b:best?[ex[best.i],'إيه اللي بتفهمه؟']:['إيه اللي بتفهمه؟','اقترح عليا']}}
+ const done=[];let ask=null,need=false,mut=false,snap=null;
+ const sn=()=>{if(!snap)snap=chatSnap()};
+ for(const sg of segs){
+  const it=sg.intent;
+  if(it==='undo'){if(!CUNDO.length)done.push('مفيش حاجة أتراجع عنها');else{chatRestore(CUNDO.pop());done.push('رجّعت آخر تعديل ↩')}continue}
+  if(it==='export'){go('edit');edTab('exp');done.push('فتحتلك التصدير (التصدير بيتسجل في وقت الفيديو الحقيقي)');continue}
+  if(it==='preset'){const id=segVal(PREVn,sg.toks);if(id===undefined){go('edit');edTab('pre');done.push('فتحتلك القوالب، اختار واحد');}else if(!E.clips.length){need=true}else{sn();mut=true;edPreset(id);done.push('طبّقت قالب "'+(EPRE.find(p=>p.id===id)||{n:id}).n+'"')}continue}
+  if(it==='ratio'){const a=segVal(ARVn,sg.toks);if(!a){if(!ask)ask=chatAsk('عايز المقاس إيه؟',['مقاس ريلز','مقاس يوتيوب','مقاس مربع'],{kind:'ratio'})}else{sn();mut=true;edAr(a);done.push('المقاس بقى '+a)}continue}
+  if(it==='delete'){
+   const o=sg.obj;
+   if(!o||o==='split'){if(!ask)ask=chatAsk('تمسح إيه؟',['امسح الكابشن','امسح الموشن','امسح الألوان','امسح المقطع'],{kind:'delete'});continue}
+   if(o==='caption'){if(!E.texts.length)done.push('مفيش كابشن أصلاً');else{sn();mut=true;const all=sg.toks.some(t=>t==='كل'||t==='كلهم');if(all){E.texts=[];}else E.texts.splice(E.tsel>=0?E.tsel:E.texts.length-1,1);E.tsel=-1;done.push(all?'مسحت كل الكابشنات':'مسحت الكابشن')}continue}
+   if(!E.clips.length){need=true;continue}
+   sn();mut=true;const tg=chatTarget(sg);
+   if(tg.bad){done.push('المقطع ده مش موجود (عندك '+E.clips.length+')');continue}
+   const cs=chatClipsFor(sg,tg);
+   if(o==='motion'){cs.forEach(c=>c.fx='none');done.push('شيلت الموشن '+chatDescT(tg))}
+   else if(o==='color'){cs.forEach(c=>{c.flt=0;c.b=c.k=c.s=100});done.push('رجّعت الألوان طبيعية '+chatDescT(tg))}
+   else if(o==='zoom'){cs.forEach(c=>{c.z=100;c.mo='none'});done.push('شيلت الزوم '+chatDescT(tg))}
+   else if(o==='transition'){cs.forEach(c=>c.tr='none');done.push('شيلت الانتقالات '+chatDescT(tg))}
+   else if(o==='sound'){cs.forEach(c=>{c.mute=false;c.vol=100});done.push('رجّعت الصوت 100%')}
+   else{const c=tg.idx!==null&&tg.idx!==undefined?E.clips[tg.idx]:E.clips[Math.max(0,edSeg(edPlan(),E.t))];if(E.clips.length<=1){done.push('ده المقطع الوحيد، مش همسحه');continue}E.clips.splice(E.clips.indexOf(c),1);E.sel=Math.max(0,Math.min(E.sel,E.clips.length-1));done.push('مسحت مقطع '+(tg.idx!==null&&tg.idx!==undefined?tg.idx+1:'عند المؤشر'))}
+   continue}
+  // everything below needs clips
+  if(!E.clips.length&&it!=='caption'&&it!=='sound'){need=true;continue}
+  const tg=chatTarget(sg);if(tg.bad){done.push('المقطع '+(tg.idx+1)+' مش موجود (عندك '+E.clips.length+' مقاطع)');continue}
+  const nums=chatNums(sg);
+  if(it==='split'){
+   sn();mut=true;const T=edPlan().T;let t=null;
+   const nt=nums.find(x=>x.u==='s')||nums.find(x=>!x.u&&sg.toks.some(w=>/^(عند|في|فى|ثانيه)$/.test(w)));
+   if(nt)t=nt.n;else if(sg.toks.some(w=>/^(ال)?(نص|منتصف)$/.test(w))){const pl=edPlan(),i=tg.idx!==null&&tg.idx!==undefined?tg.idx:edSeg(pl,E.t),s=pl.segs[i];t=s?s.s+s.d/2:T/2}
+   if(t!==null){if(t<.3||t>T-.3){done.push('الوقت '+t+' ث بره الفيديو (مدته '+T.toFixed(1)+' ث)');continue}edGo(t)}
+   const b=E.clips.length;await edSplit();done.push(E.clips.length>b?'قسمت المقطع عند '+edFmt(E.t)+' ثانية':'مقدرتش أقسم هنا، حرّك المؤشر لنص مقطع');continue}
+  if(it==='zoom'){
+   const nu=nums.find(x=>x.u==='%'||(!x.u&&x.n>=50&&x.n<=300));
+   if(sg.toks.some(w=>tkm(w,'تدريجي')||tkm(w,'حركه'))){sn();mut=true;chatClipsFor(sg,tg).forEach(c=>c.mo='in');done.push('زوم تقريب تدريجي '+chatDescT(tg))}
+   else if(nu){sn();mut=true;const z=Math.max(50,Math.min(300,nu.n));chatClipsFor(sg,tg).forEach(c=>c.z=z);done.push('زوم '+z+'% '+chatDescT(tg)+(z!==nu.n?' (الحد 50-300)':''))}
+   else if(!ask)ask=chatAsk('عايز الزوم قد إيه؟ (من 50% لـ 300%)',['زوم 120%','زوم 150%','زوم 200%','زوم تدريجي'],{kind:'zoom'});continue}
+  if(it==='motion'){const fx=segVal(FXVn,sg.toks);if(!fx){if(!ask)ask=chatAsk('أنهي موشن؟',['موشن هزة','موشن نبض','موشن جلتش','موشن VHS','موشن فينييت','موشن غبش'],{kind:'motion'})}else{sn();mut=true;chatClipsFor(sg,tg).forEach(c=>c.fx=fx);done.push('موشن '+(EFX.find(f=>f[0]===fx)||[0,fx])[1]+' '+chatDescT(tg))}continue}
+  if(it==='color'){const T=sg.toks;let did=false;const bn=nums[0];
+   const fi=segVal(FLTVn,T);
+   if(fi!==undefined){sn();mut=true;chatClipsFor(sg,tg).forEach(c=>c.flt=fi);done.push('فلتر "'+EFLT[fi][0]+'" '+chatDescT(tg));did=true}
+   const pr=[['k','تباين','التباين',50,150],['s','تشبع','التشبع',0,200],['b','سطوع','السطوع',50,150],['b','اضاءه','الإضاءة',50,150]].find(p=>T.some(w=>tkm(w,p[1])));
+   if(pr&&bn){sn();mut=true;const v=Math.max(pr[3],Math.min(pr[4],bn.n));chatClipsFor(sg,tg).forEach(c=>c[pr[0]]=v);done.push(pr[2]+' '+v+'% '+chatDescT(tg));did=true}
+   else if(pr&&!bn&&!did&&!ask)ask=chatAsk('قد إيه '+pr[2]+'؟ (من '+pr[3]+' لـ '+pr[4]+'، الطبيعي 100)',[pr[1]+' 120',pr[1]+' 100',pr[1]+' 80'],{kind:'color'});
+   if(!did&&!pr&&!ask)ask=chatAsk('أنهي لون؟',['ألوان سينمائي','ألوان دافي','ألوان بارد','ألوان أبيض وأسود','ألوان حيوي','ألوان قديم'],{kind:'color'});continue}
+  if(it==='sound'){const T=sg.toks;
+   if(T.some(w=>tkm(w,'كتم')||tkm(w,'اكتم')||tkm(w,'سكت'))){if(!E.clips.length){need=true;continue}sn();mut=true;chatClipsFor(sg,tg).forEach(c=>c.mute=true);done.push('كتمت الصوت '+chatDescT(tg))}
+   else if(T.some(w=>tkm(w,'مزيكا')||tkm(w,'موسيقي')||tkm(w,'اغنيه'))&&E.music&&(nums.length||T.some(w=>tkm(w,'وطي')||tkm(w,'واطي')||tkm(w,'عالي')))){sn();mut=true;const dn=T.some(w=>tkm(w,'وطي')||tkm(w,'واطي')),v=nums.length?nums[0].n:(dn?30:100);E.mvol=Math.max(0,Math.min(100,v));done.push('مستوى المزيكا '+E.mvol+'%')}
+   else if(E.clips.length&&(nums.length||T.some(w=>tkm(w,'وطي')||tkm(w,'واطي')||tkm(w,'عالي')||tkm(w,'ارفع')||tkm(w,'زود')))){sn();mut=true;const dn=T.some(w=>tkm(w,'وطي')||tkm(w,'واطي')),v=Math.max(0,Math.min(100,nums.length?nums[0].n:(dn?40:100)));chatClipsFor(sg,tg).forEach(c=>{c.mute=false;c.vol=v});done.push('صوت الفيديو '+v+'% '+chatDescT(tg))}
+   else{go('edit');edTab('aud');done.push('فتحتلك تبويب الصوت: تقدر تضيف مزيكا من ملفات موبايلك (مفيش مكتبة أغاني جاهزة)')}continue}
+  if(it==='speed'){let v=null;const T=sg.toks;const nu=nums[0];
+   if(nu){v=nu.u==='%'?nu.n/100:nu.n}else if(T.some(w=>tkm(w,'بطيء')||tkm(w,'بطي')))v=.5;else if(T.some(w=>tkm(w,'سريع')||tkm(w,'تسريع')||tkm(w,'سرعه')))v=1.5;
+   if(T.some(w=>w==='ضعف'))v=2;
+   if(v===null||!isFinite(v)){if(!ask)ask=chatAsk('السرعة كام؟',['سرعة 0.5x','سرعة 1.5x','سرعة 2x'],{kind:'speed'})}else{v=Math.max(.25,Math.min(4,v));sn();mut=true;chatClipsFor(sg,tg).forEach(c=>c.spd=v);done.push('السرعة '+v+'x '+chatDescT(tg))}continue}
+  if(it==='transition'){const tr=segVal(TRVn,sg.toks);if(!tr){if(!ask)ask=chatAsk('أنهي انتقال؟',['انتقال تلاشي','انتقال انزلاق','انتقال زوم','انتقال مسح','انتقال فلاش','انتقال لف'],{kind:'transition'})}else{sn();mut=true;E.clips.forEach((c,i)=>{if(i>0&&(tg.idx==null||tg.idx===i))c.tr=tr});done.push('انتقال '+(ETR.find(f=>f[0]===tr)||[0,tr])[1]+(tg.idx==null?' بين كل المقاطع':' قبل المقطع '+(tg.idx+1)))}continue}
+  if(it==='caption'){
+   if(!E.clips.length){need=true;continue}
+   const txt=sg.quotes[0],ed=sg.toks.concat(sg.pre||[]).some(w=>tkm(w,'غير')||tkm(w,'عدل')||tkm(w,'بدل')||tkm(w,'تعديل'));
+   if(!txt){if(!ask)ask=chatAsk(ed?'اكتبلي النص الجديد:':'اكتبلي النص اللي عايزه كابشن (أو حطه بين علامتين تنصيص):',null,{kind:'caption'});continue}
+   sn();mut=true;const t=txt.slice(0,80);
+   if(ed&&E.texts.length){const x=E.texts[E.tsel>=0?E.tsel:E.texts.length-1];x.txt=t;E.tab='text';done.push('غيّرت النص لـ "'+esc17(t)+'"')}
+   else{edAddText(t);done.push('ضفت كابشن "'+esc17(t)+'" (تقدر تغيّر شكله وتوقيته من تبويب نص)')}continue}
+ }
+ if(mut&&snap){CUNDO.push(snap);if(CUNDO.length>20)CUNDO.shift();edChanged();edBuild();edGo(Math.min(E.t,E.clips.length?edPlan().T:0))}
+ let h='';if(done.length)h='✅ '+done.join('<br>✅ ');
+ if(need)h+=(h?'<br>':'')+'في أوامر محتاجة فيديو أو صور الأول.';
+ if(ask)h+=(h?'<br>':'')+ask.ask.h;
+ const b=ask?ask.ask.btn:(need?['ضيف فيديو']:(done.length?[...chatSug().filter(x=>x!=='تراجع').slice(0,2),'تراجع','افتح المحرر']:null));
+ if(!h)h='تمام.';
+ return{h,b}}
+const _go18=go;
+go=function(name,fromPop){_go18(name,fromPop);if(name==='chat'){if(!document.getElementById('chat-log'))chatBuild();else chatDraw()}};
+function hubAssist(){go('chat')}
+function hubQuick(k){go('chat');chatRun(HUBQ[k]||k)}
+function hubCmd(){const i=document.getElementById('hub-q');const q=(i.value||'').trim();if(!q)return;i.value='';go('chat');chatRun(q)}
+
+/* ---------- v19: pro editor shell: start sheet, header, undo/redo, keyframes, flash, ramp, stickers ---------- */
+E.flashes=[];E.marks=[];
+function edKfAt(kf,p){if(p<=kf[0].p)return kf[0];const l=kf[kf.length-1];if(p>=l.p)return l;for(let i=0;i<kf.length-1;i++){const a=kf[i],b=kf[i+1];if(p>=a.p&&p<=b.p){const q=edEase((p-a.p)/Math.max(1e-6,b.p-a.p));return{z:a.z+(b.z-a.z)*q,x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q}}}return l}
+const _dc19=edDrawClip;
+edDrawClip=function(x,W,H,c,p,t,o){if(c.kf&&c.kf.length){const k=edKfAt(c.kf,p),s=[c.z,c.x,c.y];c.z=k.z;c.x=k.x;c.y=k.y;try{_dc19(x,W,H,c,p,t,o)}finally{c.z=s[0];c.x=s[1];c.y=s[2]}}else _dc19(x,W,H,c,p,t,o)};
+const _er19=edRender;
+edRender=function(cv,t,sc){_er19(cv,t,sc);const f=E.flashes;if(!f||!f.length)return;let a=0;for(const ft of f){const d=t-ft;if(d>=0&&d<.35)a=Math.max(a,1-d/.35)}if(a>0){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a*.95;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.restore()}};
+const _cc19=edCleanClip;
+edCleanClip=function(m){const r=_cc19(m);if(m&&Array.isArray(m.kf))r.kf=m.kf.slice(0,12).map(k=>({p:edNum(k.p,0,1,0),z:edNum(k.z,50,300,100),x:edNum(k.x,-100,100,0),y:edNum(k.y,-100,100,0)})).sort((a,b)=>a.p-b.p);return r};
+const _ser19=edSer;
+edSer=function(){const o=_ser19();o.fl=(E.flashes||[]).slice(0,40);o.mk=(E.marks||[]).slice(0,40);return o};
+const _ls19=edLoadSer;
+edLoadSer=async function(o){const m=await _ls19(o);E.flashes=Array.isArray(o.fl)?o.fl.map(Number).filter(isFinite).slice(0,40):[];E.marks=Array.isArray(o.mk)?o.mk.map(Number).filter(isFinite).slice(0,40):[];HU=[];HR=[];HB=hSnap();hdUpd();return m};
+const _split19=edSplit;
+edSplit=async function(){const c=edC();const n0=E.clips.length;await _split19();if(c&&E.clips.length>n0){c.kf=null;E.clips.forEach(k=>{if(k.kf&&k.kf===c.kf)k.kf=null})}};
+edDel=function(){const c=edC();if(!c)return;if(E.playing)edPause();E.clips.splice(E.sel,1);E.sel=Math.max(0,Math.min(E.sel,E.clips.length-1));edChanged();edBuild();edGo(Math.min(E.t,E.clips.length?edPlan().T:0))};
+/* history */
+let HU=[],HR=[],HB=null,HT=null,HLOCK=false;
+function hSnap(){const s=chatSnap();s.fl=(E.flashes||[]).slice();s.mk=(E.marks||[]).slice();return s}
+function hCommit(){HT=null;if(HLOCK)return;const cur=hSnap();if(!HB){HB=cur;return}HU.push(HB);if(HU.length>40)HU.shift();HR=[];HB=cur;hdUpd()}
+const _ech19=edChanged;
+edChanged=function(){_ech19();if(HLOCK)return;clearTimeout(HT);HT=setTimeout(hCommit,350)};
+function hRestore(sn){HLOCK=true;try{chatRestore(sn);E.flashes=sn.fl.slice();E.marks=sn.mk.slice()}finally{HLOCK=false}HB=hSnap();edGo(Math.min(E.t,E.clips.length?edPlan().T:0));hdUpd()}
+function edUndo(){if(HT){clearTimeout(HT);hCommit()}if(!HU.length){toast('مفيش حاجة أتراجع عنها');return}HR.push(hSnap());hRestore(HU.pop())}
+function edRedo(){if(HT){clearTimeout(HT);hCommit()}if(!HR.length){toast('مفيش حاجة أعيدها');return}HU.push(hSnap());hRestore(HR.pop())}
+/* sheets */
+function edSheet(title,html){edSheetClose();const d=document.createElement('div');d.id='ed-sheet';d.className='ed-sheet';d.onclick=e=>{if(e.target===d)edSheetClose()};d.innerHTML=`<div class="ed-sh"><div class="ed-shh"><b>${title}</b><button onclick="edSheetClose()" aria-label="إغلاق">✕</button></div>${html}</div>`;document.body.appendChild(d);try{emojify&&emojify(d)}catch(e){}}
+function edSheetClose(){const d=document.getElementById('ed-sheet');if(d)d.remove()}
+const EKF_P=[['زوم تدريجي 100→150',[[0,100,0,0],[1,150,0,0]]],['زوم تدريجي 150→100',[[0,150,0,0],[1,100,0,0]]],['تحريك يمين لشمال',[[0,120,-8,0],[1,120,8,0]]],['زوم قوي ثم رجوع',[[0,100,0,0],[.5,170,0,0],[1,100,0,0]]]];
+function edKfSheet(){const c=edC();if(!c){toast('اختار مقطع الأول');return}
+ edSheet('◆ كي فريم (حركة وزوم على المقطع)',`<p class="sub">الكي فريم بيحرّك الزوم والموضع على طول المقطع المختار (مقطع ${E.sel+1}). عندك ${c.kf?c.kf.length:0} كي فريم. <br>اللي ممكن: زوم وموضع بس (مش لف ولا شفافية). لما فيه كي فريم، سلايدر التكبير والموضع في تبويب مقطع مش بيأثر على المعاينة.</p>
+ <button class="btn block green" onclick="edKfRec()">◆ سجّل زوم وموضع المقطع الحاليين عند اللحظة دي</button>
+ <div class="chips" style="margin-top:8px">${EKF_P.map((k,i)=>`<button class="chip" onclick="edKfPre(${i})">${k[0]}</button>`).join('')}<button class="chip" onclick="edKfClear()">مسح الكي فريمات</button></div>`)}
+function edKfSet(c,arr){c.kf=arr&&arr.length?arr:null;edChanged();edTL();edGo(E.t)}
+function edKfRec(){const c=edC();if(!c)return;const pl=edPlan(),sg=pl.segs[E.sel];if(!sg)return;const p=Math.max(0,Math.min(1,(E.t-sg.s)/sg.d));const base=(c.kf||[]).filter(k=>Math.abs(k.p-p)>.04);base.push({p,z:c.z||100,x:c.x||0,y:c.y||0});base.sort((a,b)=>a.p-b.p);edKfSet(c,base);toast('اتسجل كي فريم ('+base.length+')');edSheetClose()}
+function edKfPre(i){const c=edC();if(!c)return;edKfSet(c,EKF_P[i][1].map(a=>({p:a[0],z:a[1],x:a[2],y:a[3]})));toast('اتطبق: '+EKF_P[i][0]);edSheetClose()}
+function edKfClear(){const c=edC();if(!c)return;edKfSet(c,null);toast('اتمسحت الكي فريمات');edSheetClose()}
+/* stretch, flash, ramp, stickers, markers */
+function edStretchSheet(){if(!edC()){toast('اختار مقطع الأول');return}edSheet('↔ ستريتش (مد أو تقليص مدة المقطع)',`<p class="sub">الفيديو بيتبطّأ أو بيتسرّع، والصورة بتطول أو تقصر. على المقطع ${E.sel+1}.</p><div class="chips">${[[.5,'نص المدة'],[.75,'أقصر'],[1.5,'أطول'],[2,'ضعف المدة']].map(a=>`<button class="chip" onclick="edStretch(${a[0]})">${a[1]} ×${a[0]}</button>`).join('')}</div>`)}
+function edStretch(f){const c=edC();if(!c)return;if(c.kind==='video')c.spd=Math.max(.25,Math.min(4,(c.spd||1)/f));else c.len=Math.max(.3,Math.min(60,c.len*f));edChanged();edBuild();edGo(E.t);edSheetClose();toast('اتعدلت مدة المقطع')}
+function edFlash(){const T=E.clips.length?edPlan().T:0;if(!T){toast('ضيف مقطع الأول');return}const i=E.flashes.findIndex(f=>Math.abs(f-E.t)<.3);if(i>=0){E.flashes.splice(i,1);toast('شلت الفلاش')}else{E.flashes.push(+E.t.toFixed(2));toast('ضفت فلاش أبيض عند '+edFmt(E.t)+' (اضغط تاني قريب منه يشيله)')}edChanged();edGo(E.t)}
+const ERAMP=[['slowmid','بطيء في النص (1x → 0.4x → 1.6x)',[1,.4,1.6]],['speedup','تسريع تدريجي (0.8x → 1.4x → 2.2x)',[.8,1.4,2.2]],['slowend','سريع ثم بطيء (1.6x → 1x → 0.4x)',[1.6,1,.4]]];
+function edRampSheet(){const c=edC();if(!c){toast('اختار مقطع فيديو الأول');return}edSheet('🚀 سبيد رامب',`<p class="sub">بيقسّم المقطع المختار لـ 3 أجزاء متساوية بسرعات مختلفة. مش منحنى ناعم، ده 3 درجات سرعة. للفيديو بس، ولازم المقطع أطول من 1.2 ثانية. تقدر تتراجع بزرار ↩.</p><div class="chips">${ERAMP.map(r=>`<button class="chip" onclick="edRamp('${r[0]}')">${r[1]}</button>`).join('')}</div>`)}
+async function edRamp(k){edSheetClose();const c=edC();if(!c||c.kind!=='video'){toast('السبيد رامب للفيديو بس');return}const sp=ERAMP.find(r=>r[0]===k)[2];let pl=edPlan(),i=E.clips.indexOf(c),sg=pl.segs[i];if(!sg||sg.d<1.2){toast('المقطع قصير (لازم أكتر من 1.2 ثانية)');return}
+ const n0=E.clips.length;E.t=sg.s+sg.d/3;await edSplit();pl=edPlan();const s2=pl.segs[i+1];if(!s2)return;E.t=s2.s+s2.d/2;await edSplit();
+ if(E.clips.length!==n0+2){toast('معرفتش أقسم المقطع');return}
+ for(let j=0;j<3;j++){const cc=E.clips[i+j];cc.spd=sp[j];if(j)cc.tr='none'}E.sel=i;edChanged();edBuild();edGo(E.t);toast('اتطبق سبيد رامب على 3 أجزاء')}
+const STK=['😀','😂','🔥','❤️','😍','😎','🥳','👏','👍','💯','✨','⭐','🎉','💥','😱','🤩','🙏','💪','🚀','🎵','👑','🌹','😭','🤣'];
+function edStickerSheet(){edSheet('😀 ستيكرز',`<p class="sub">الستيكر بيتضاف كنص كبير فوق الفيديو: تقدر تحركه بإيدك على المعاينة وتغيّر توقيته من تبويب نص. (صور فوق الفيديو: قريبا)</p><div class="stk">${STK.map(e=>`<button onclick="edStk('${e}')">${e}</button>`).join('')}</div>`)}
+function edStk(e){edSheetClose();edAddText(e);toast('ضفت ستيكر')}
+function edMarkSheet(){const l=(E.marks||[]).slice().sort((a,b)=>a-b);edSheet('📍 علامات',`<p class="sub">علامات بتفتكر بيها أماكن في الفيديو (مش بتظهر في الفيديو المصدّر).</p><button class="btn block green" onclick="edMarkAdd()">+ ضيف علامة عند ${edFmt(E.t)}</button><div style="margin-top:8px">${l.length?l.map((m,i)=>`<div class="vs-pi"><div><b>${edFmt(m)}</b></div><button class="btn sm" onclick="edSheetClose();edGo(${m})">روح</button><button class="btn danger sm" onclick="edMarkDel(${m})">حذف</button></div>`).join(''):'<p class="sub">مفيش علامات لسه.</p>'}</div>`)}
+function edMarkAdd(){E.marks.push(+E.t.toFixed(2));edChanged();edMarkSheet()}
+function edMarkDel(m){E.marks=E.marks.filter(x=>x!==m);edChanged();edMarkSheet()}
+function edMuteAll(){if(!E.clips.length){toast('ضيف مقطع الأول');return}const m=!E.clips.every(c=>c.mute);E.clips.forEach(c=>c.mute=m);edChanged();edPanel();hdUpd();toast(m?'كتمت صوت المقاطع':'رجّعت الصوت')}
+const SOON={out:['🖼 طالع برّه','ده بيحتاج ذكاء اصطناعي بيولّد صورة حوالين الفيديو، ومينفعش جوه ملف التطبيق ببلاش. مش هعمل زرار مزيف. قريبا لو لقينا طريقة مجانية تشتغل على الموبايل.'],retouch:['🧑 ريتاتش','تظبيط الوش بيحتاج نموذج ذكاء اصطناعي تقيل مش هيشتغل كويس جوه المتصفح على موبايل عادي. قريبا.'],'3d':['🧊 مشاهد 3D','المشاهد ثلاثية الأبعاد محتاجة محرك 3D ونماذج، ومش متاحة دلوقتي. قريبا.'],autocap:['🔤 كابشن تلقائي من الصوت','تحويل الكلام لنص محتاج نموذج التعرف على الصوت، ومش بيشتغل ببلاش من غير سيرفر. دلوقتي الكابشن يدوي: بتكتب النص وتحدد توقيته. قريبا.']};
+function edSoon(k){edSheet(SOON[k][0]+' <span class="soon">قريبا</span>',`<p class="sub">${SOON[k][1]}</p>`)}
+const EJ_TOOLS=[['✨','AI','ai'],['🖼','طالع برّه','soon:out'],['✂','قسّم','split'],['↔','ستريتش','stretch'],['⚡','فلاش','flash'],['🧑','ريتاتش','soon:retouch'],['🚀','سبيد رامب','ramp'],['🎨','ستايلات','styles'],['🧊','مشاهد 3D','soon:3d'],['😀','ستيكرز','stickers'],['🌀','إفكتات','fx'],['🤖','تلقائي','auto'],['🔤','كابشن تلقائي','cap'],['🔀','ترانزيشن','tr'],['🎞','فلاتر','flt']];
+async function edTool(k){
+ if(k.indexOf('soon:')===0)return edSoon(k.slice(5));
+ if(k==='ai')return go('chat');
+ if(k==='stickers')return edStickerSheet();
+ if(k==='styles'){edTab('pre');return edPanelShow()}
+ if(k==='fx'){edTab('fx');return edPanelShow()}
+ if(k==='tr'){edTab('tr');return edPanelShow()}
+ if(k==='flt'){edTab('flt');return edPanelShow()}
+ if(k==='cap')return edCapSheet();
+ if(!E.clips.length){toast('ضيف فيديو أو صور الأول');return}
+ if(k==='split'){await edSplit();return}
+ if(k==='stretch')return edStretchSheet();
+ if(k==='flash')return edFlash();
+ if(k==='ramp')return edRampSheet();
+ if(k==='auto'){edPreset(E.clips.length>=3?'reels':'cine');toast('طبّقت قالب تلقائي حسب عدد المقاطع');return}
+}
+function edPanelShow(){const p=document.getElementById('ed-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function edQuickExport(){edTab('exp');edPanelShow()}
+/* start sheet */
+const START_TOOLS=[['✂','قص وتقسيم وترتيب',1],['⏩','سرعة وسلو موشن',1],['🔤','كابشن (يدوي)',1],['🎵','مزيكا من جهازك',1],['🎨','فلاتر وإفكتات',1],['🔀','انتقالات',1],['🅰','نصوص وموشن جرافيك',1],['😀','ستيكرز',1]];
+function edStartShow(){if(document.getElementById('ed-start'))return;const d=document.createElement('div');d.id='ed-start';d.className='ed-start';
+ d.innerHTML=`<div class="ed-st"><button class="ed-stx" onclick="edStartHide()" aria-label="إغلاق">✕</button><h2>مونتاج بنفسك — ببلاش</h2><span class="ed-badge">ببلاش: كل الأدوات دي ببلاش ومن غير اشتراك</span>
+ <div class="ed-sg">${START_TOOLS.map(t=>`<div><span>${t[0]}</span><b>${t[1]}</b></div>`).join('')}</div>
+ <h3>شكل الفيديو</h3><div class="ed-sa" id="ed-sa">${[['9:16','تيك توك وريلز'],['16:9','يوتيوب'],['1:1','مربع'],['4:5','بوست']].map(a=>`<button data-a="${a[0]}" onclick="edStartAr('${a[0]}')"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('')}</div>
+ <button class="ed-gold" onclick="document.getElementById('ed-file').click()">+ اختار الفيديوهات والصور</button><p class="hub-note" style="text-align:center">كل حاجة بتتحفظ على موبايلك. الأدوات اللي محتاجة ذكاء اصطناعي مكتوب عليها "قريبا".</p></div>`;
+ document.body.appendChild(d);edStartMark()}
+function edStartMark(){document.querySelectorAll('#ed-sa button').forEach(b=>b.classList.toggle('on',b.dataset.a===E.ar))}
+function edStartAr(a){edAr(a);edStartMark()}
+function edStartHide(){const d=document.getElementById('ed-start');if(d)d.remove()}
+const _af19=edAddFiles;edAddFiles=async function(inp){edStartHide();return _af19(inp)};
+/* shell injection */
+function hdUpd(){const n=document.getElementById('ed-hname');if(!n)return;n.textContent=E.pname||'مونتاج جديد';const T=E.clips.length?edPlan().T:0,[W,H]=EAR[E.ar];document.getElementById('ed-hinfo').textContent=edFmt(T)+' · '+W+'×'+H;
+ const u=document.getElementById('ed-un'),r=document.getElementById('ed-re');if(u)u.style.opacity=HU.length?1:.4;if(r)r.style.opacity=HR.length?1:.4;
+ const mu=document.getElementById('ed-mu');if(mu)mu.textContent=E.clips.length&&E.clips.every(c=>c.mute)?'🔇':'🔊';const mk=document.getElementById('ed-mk');if(mk)mk.textContent=E.marks.length?E.marks.length:'';
+ const sl=document.getElementById('ed-sel');if(sl){sl.style.display=E.clips.length?'flex':'none';sl.innerHTML=E.clips.length?`<span>مقطع ${E.sel+1}</span><button onclick="edTool('split')">✂ قسّم هنا</button><button onclick="edTab('clip');edPanelShow()">✎ تعديل / قص</button><button onclick="edTab('fx');edPanelShow()">🎬 الحركة</button><button onclick="edKfSheet()">◆ كي فريم${E.clips[E.sel]&&E.clips[E.sel].kf?' ('+E.clips[E.sel].kf.length+')':''}</button>`:''}}
+const _eb19=edBuild;
+edBuild=function(){_eb19();const s=document.getElementById('s-edit');if(!s)return;
+ if(!document.getElementById('ed-hd')){
+  const h=document.createElement('div');h.id='ed-hd';h.className='ed-hd';h.innerHTML=`<button class="ed-hb" onclick="go('hub')" aria-label="رجوع">›</button><div class="ed-hm"><b id="ed-hname">مونتاج جديد</b><small id="ed-hinfo"></small></div><button class="ed-exp" onclick="edQuickExport()">تصدير</button>`;s.insertBefore(h,s.firstChild);
+  const t=s.querySelector('.ed-top h1');if(t)t.style.display='none';
+  const bar=s.querySelector('.ed-bar');
+  const c=document.createElement('div');c.id='ed-ctl';c.className='ed-ctl';c.innerHTML=`<button id="ed-un" onclick="edUndo()" aria-label="تراجع">↩</button><button id="ed-re" onclick="edRedo()" aria-label="إعادة">↪</button><button onclick="edMarkSheet()" aria-label="علامة">📍<i id="ed-mk"></i></button><button id="ed-mu" onclick="edMuteAll()" aria-label="كتم">🔊</button><button class="kf" onclick="edKfSheet()" aria-label="كي فريم">◆</button><button class="tx" onclick="edAddText()">+ أضف نص</button><button class="tx" onclick="document.getElementById('ed-mfile').click()">+ أضف صوت</button>`;
+  bar.parentNode.insertBefore(c,bar.nextSibling);
+  const sl=document.createElement('div');sl.id='ed-sel';sl.className='ed-sel';c.parentNode.insertBefore(sl,c.nextSibling);
+  const tb=document.createElement('div');tb.id='ed-tools';tb.className='ed-tools';tb.innerHTML=EJ_TOOLS.map(t=>`<button class="${t[2]==='ai'?'ai':''}" onclick="edTool('${t[2]}')"><span>${t[0]}</span><small>${t[1]}${t[2].indexOf('soon:')===0?'<em>قريبا</em>':''}</small></button>`).join('');s.appendChild(tb);
+ }
+ hdUpd()};
+const _go19=go;
+go=function(name,fromPop){if(name!=='edit')edStartHide();_go19(name,fromPop);if(name==='edit'){if(!HB)HB=hSnap();if(!E.clips.length)edStartShow();hdUpd()}};
+/* ---------- v19: auto captions (speech if available, else quick split) ---------- */
+const _ct19=edCleanText;
+edCleanText=function(t){const r=_ct19(t);if(t&&t.cap)r.cap=1;return r};
+const CAPS={s:76,c:'#FFFFFF',sty:2,y:80,w:5};
+let CAPREC=null,CAPSEG=[],CAPERR='',CAPW0=0,CAPT0=0,CAPLAST=0;
+function capSR(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+function capNote(h,warn){const n=document.getElementById('cap-note');if(n){n.innerHTML=h;n.className='cap-note'+(warn?' warn':'')}}
+function capSplit(text,maxw){const parts=String(text).replace(/\r/g,'').replace(/([.!؟?،,؛;])\s+/g,'$1\n').split(/\n+/).map(s=>s.trim()).filter(Boolean),out=[];parts.forEach(p=>{const w=p.split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=maxw)out.push(w.slice(i,i+maxw).join(' '))});return out}
+function capRange(mode){const T=E.clips.length?edPlan().T:0;if(!T)return null;if(mode==='sel'){const sg=edPlan().segs[E.sel];return sg?[sg.s,sg.s+sg.d]:[0,T]}if(mode==='ph')return E.t<T-.5?[E.t,T]:[0,T];return[0,T]}
+function capCreate(list,replace){if(!list.length)return 0;if(replace)E.texts=E.texts.filter(t=>!t.cap);const first=E.texts.length;
+ list.forEach(o=>{const t=edCleanText({id:edId(),txt:String(o.tx).slice(0,120),st:o.t0,en:Math.max(o.t0+.3,o.t1),s:CAPS.s,c:CAPS.c,bc:'#000000',sty:CAPS.sty,x:50,y:CAPS.y,an:'fade'});t.cap=1;E.texts.push(t)});
+ E.tsel=first;E.tab='text';edChanged();edBuild();edGo(list[0].t0);return list.length}
+function capRunSplit(){const ta=document.getElementById('cap-ta'),txt=(ta&&ta.value||'').trim();if(!txt){capNote('اكتب أو الصق النص الأول.',1);return}
+ const rg=capRange((document.getElementById('cap-rg')||{}).value||'all');if(!rg){capNote('ضيف فيديو أو صور الأول عشان أوزّع الكابشن على مدته.',1);return}
+ const sl=capSplit(txt,CAPS.w);if(!sl.length)return;const wc=sl.map(s=>Math.max(1,s.split(/\s+/).length)),sum=wc.reduce((a,b)=>a+b,0),len=rg[1]-rg[0];
+ let t=rg[0];const list=sl.map((s,i)=>{const d=Math.max(.4,len*wc[i]/sum);const o={tx:s,t0:t,t1:t+d};t+=d;return o});
+ const k=len/Math.max(len,t-rg[0]);if(k<1)list.forEach(o=>{o.t0=rg[0]+(o.t0-rg[0])*k;o.t1=rg[0]+(o.t1-rg[0])*k});
+ const n=capCreate(list,!!(document.getElementById('cap-rep')||{}).checked);edSheetClose();toast('اتعمل '+n+' كابشن وتوزّعوا على '+(rg[1]-rg[0]).toFixed(1)+' ثانية. اختار أي واحد من الخط الزمني تعدله')}
+function capNow(){return E.playing?E.t:CAPT0+(performance.now()-CAPW0)/1000}
+function capFail(m){capNote(m+'<br>حوّلتلك على وضع "كابشن سريع": اكتب أو الصق النص تحت وأنا أقسمه.',1);const ta=document.getElementById('cap-ta');if(ta)try{ta.focus()}catch(e){}const b=document.getElementById('cap-mic');if(b){b.textContent='🎤 ابدأ التفريغ الصوتي';b.classList.remove('rec')}}
+function capErrMsg(e){return({'not-allowed':'الإذن للمايك مرفوض.','service-not-allowed':'خدمة التعرف على الصوت مش مسموحة على الجهاز ده.','no-speech':'مسمعتش كلام.','audio-capture':'مفيش مايك شغال.','network':'التعرف على الصوت محتاج إنترنت وفشل الاتصال.','language-not-supported':'اللغة العربية المصرية مش مدعومة على الجهاز ده.','aborted':'اتوقف التسجيل.'})[e]||('فشل التعرف على الصوت ('+e+').')}
+function capFinish(){const segs=CAPSEG;CAPSEG=[];const b=document.getElementById('cap-mic');if(b){b.textContent='🎤 ابدأ التفريغ الصوتي';b.classList.remove('rec')}
+ if(!segs.length){capFail('مفيش كلام اتسمع.');return}
+ edPause&&E.playing&&edPause();const n=capCreate(segs.map(s=>({tx:s.tx,t0:s.t0,t1:s.t1})),false);edSheetClose();toast('اتفرّغ '+n+' جملة كابشن. راجعها وصحّحها من الخط الزمني (التفريغ بيغلط كتير في المصري)')}
+function capMic(){
+ if(CAPREC){try{CAPREC.stop()}catch(e){}return}
+ const SR=capSR();if(!SR){capFail('المتصفح ده مش بيدعم التعرف على الصوت (Web Speech).');return}
+ let r;try{r=new SR()}catch(e){capFail('معرفتش أشغّل التعرف على الصوت.');return}
+ CAPSEG=[];CAPERR='';CAPT0=E.t;CAPW0=performance.now();CAPLAST=E.t;
+ r.lang='ar-EG';r.continuous=true;r.interimResults=false;
+ r.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal){const tx=String(ev.results[i][0].transcript||'').trim();if(tx){const now=capNow(),t0=CAPLAST,t1=Math.max(t0+.8,now);CAPSEG.push({t0,t1,tx});CAPLAST=t1;capNote('سمعت '+CAPSEG.length+' جملة... (اضغط إيقاف لما تخلص)')}}}};
+ r.onerror=ev=>{CAPERR=ev.error||'error'};
+ r.onend=()=>{CAPREC=null;if(CAPERR&&CAPERR!=='aborted'&&!(CAPERR==='no-speech'&&CAPSEG.length))capFail(capErrMsg(CAPERR));else capFinish()};
+ try{r.start();CAPREC=r}catch(e){capFail('معرفتش أبدأ التسجيل.');return}
+ const b=document.getElementById('cap-mic');if(b){b.textContent='⏹ إيقاف وإنشاء الكابشن';b.classList.add('rec')}
+ capNote('بسمع من المايك... شغّل الفيديو بصوت عالي جنب الموبايل أو اتكلم بنفسك.');
+ if(E.clips.length&&!E.playing)try{edPlay()}catch(e){}
+}
+function capSet(k,v,el){CAPS[k]=v;if(k==='pos'){}if(el){[...el.parentNode.children].forEach(b=>b.classList.toggle('on',b===el))}}
+function capPos(y,el){CAPS.y=y;[...el.parentNode.children].forEach(b=>b.classList.toggle('on',b===el))}
+function capApplyAll(){const l=E.texts.filter(t=>t.cap);if(!l.length){toast('مفيش كابشن تلقائي لسه');return}l.forEach(t=>{t.s=CAPS.s;t.c=CAPS.c;t.sty=CAPS.sty;t.y=CAPS.y});edChanged();edBuild();edGo(E.t);toast('اتطبق الستايل على '+l.length+' كابشن')}
+function capShift(d){const l=E.texts.filter(t=>t.cap);if(!l.length){toast('مفيش كابشن تلقائي لسه');return}const mn=Math.min(...l.map(t=>t.st));if(d<0&&mn+d<0)d=-mn;l.forEach(t=>{t.st=Math.max(0,t.st+d);t.en=Math.max(t.st+.3,t.en+d)});edChanged();edBuild();edGo(E.t);toast((d>0?'أخّرت':'قدّمت')+' الكابشن '+Math.abs(d).toFixed(1)+' ث')}
+function capClear(){const n=E.texts.filter(t=>t.cap).length;E.texts=E.texts.filter(t=>!t.cap);E.tsel=-1;edChanged();edBuild();edGo(E.t);toast('مسحت '+n+' كابشن تلقائي');edSheetClose()}
+function capLine(){if(!E.clips.length){toast('ضيف مقطع الأول');return}edAddText('سطر جديد');const t=edT();if(t){t.cap=1;t.s=CAPS.s;t.c=CAPS.c;t.sty=CAPS.sty;t.y=CAPS.y;edChanged();edBuild()}edSheetClose();toast('ضفت سطر. عدّله من تبويب نص')}
+function edCapSheet(){
+ if(!E.clips.length&&!E.texts.length){toast('ضيف فيديو أو صور الأول');return}
+ const sup=!!capSR(),oc=(g,v)=>CAPS[g]===v?' on':'';
+ edSheet('🔤 كابشن تلقائي',`<div id="cap-note" class="cap-note${sup?'':' warn'}">${sup?'<b>تفريغ صوتي (Web Speech):</b> المتصفح بيسمع من <b>المايك</b> مش من صوت ملف الفيديو، فلازم تشغّل الفيديو بصوت عالي أو تتكلم بنفسك. ممكن يبعت الصوت لجوجل، ومحتاج إذن المايك وإنترنت، ودقته في اللهجة المصرية ضعيفة (راجع الكلام). لو فشل هحوّلك لوضع الكتابة.':'المتصفح ده مش بيدعم التعرف على الصوت، فاستخدم وضع "كابشن سريع": اكتب أو الصق النص (أو أمليه من مايك الكيبورد) وأنا أقسمه وأوزّعه على الفيديو.'}</div>
+ ${sup?`<button class="btn block" id="cap-mic" onclick="capMic()">🎤 ابدأ التفريغ الصوتي</button>`:''}
+ <h4 class="sp-h">✍ كابشن سريع (تقسيم تلقائي)</h4>
+ <textarea id="cap-ta" rows="4" placeholder="اكتب أو الصق أو أملي النص هنا..."></textarea>
+ <div class="rl"><span>توزيعه على</span><select id="cap-rg"><option value="all">الفيديو كله</option><option value="sel">المقطع المختار</option><option value="ph">من مكان المؤشر</option></select></div>
+ <div class="rl" style="margin-top:8px"><span>كلمات في الشريحة</span></div><div class="chips">${[3,5,8].map(n=>`<button class="chip${CAPS.w===n?' on':''}" onclick="CAPS.w=${n};[...this.parentNode.children].forEach(b=>b.classList.toggle('on',b===this))">${n}</button>`).join('')}</div>
+ <label class="rl" style="margin-top:8px"><span><input type="checkbox" id="cap-rep" checked> استبدل الكابشن التلقائي القديم</span></label>
+ <button class="btn block green" onclick="capRunSplit()">قسّم ووزّع على التايم لاين</button>
+ <h4 class="sp-h">🎨 الستايل (للجديد أو "طبّق على الكل")</h4>
+ <div class="chips">${[[56,'صغير'],[76,'وسط'],[100,'كبير']].map(a=>`<button class="chip${oc('s',a[0])}" onclick="capSet('s',${a[0]},this)">${a[1]}</button>`).join('')}</div>
+ <div class="sty-cols" style="margin:8px 0">${ECOL.map(k=>`<button class="sw${CAPS.c===k?' on':''}" style="background:${k}" onclick="capSet('c','${k}',this)"></button>`).join('')}</div>
+ <div class="chips">${[[0,'من غير خلفية'],[1,'برواز'],[2,'صندوق'],[3,'نيون']].map(a=>`<button class="chip${oc('sty',a[0])}" onclick="capSet('sty',${a[0]},this)">${a[1]}</button>`).join('')}</div>
+ <div class="chips" style="margin-top:8px">${[[14,'فوق'],[50,'نص'],[80,'تحت']].map(a=>`<button class="chip${CAPS.y===a[0]?' on':''}" onclick="capPos(${a[0]},this)">${a[1]}</button>`).join('')}</div>
+ <h4 class="sp-h">⏱ تحكم</h4>
+ <div class="chips"><button class="chip" onclick="capApplyAll()">طبّق الستايل على الكل</button><button class="chip" onclick="capShift(-.3)">قدّم الكل 0.3ث</button><button class="chip" onclick="capShift(.3)">أخّر الكل 0.3ث</button><button class="chip" onclick="capLine()">+ سطر</button><button class="chip" onclick="capClear()">مسح التلقائي</button></div>
+ <p class="sub">كل جملة بتظهر على الخط الزمني: اضغط عليها تعدّل النص والتوقيت والمدة والحجم واللون وتحذفها من تبويب نص.</p>`)}
 
 function cleanState(o){
  if(!(o&&typeof o==='object'&&Array.isArray(o.done)))return null;
