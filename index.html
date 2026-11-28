@@ -334,6 +334,20 @@ img.emoji{height:1.15em;width:1.15em;margin:0 .05em 0 .1em;vertical-align:-.15em
  #cert-box{position:fixed;left:0;right:0;top:20px;margin:auto;max-width:520px}
  body{background:#0E1118}
 }
+
+/* v11 mobile fixes */
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+#app{min-height:100vh;min-height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.nav{padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{font-size:11.5px;min-height:56px}
+.tag{font-size:12px}
+.ach span,.stat span,.file-body span,.sday{font-size:12px}
+.dl{width:40px;height:40px}
+.dl.soon{opacity:.45}
+.chip,.tab{min-height:40px}
+.opt{min-height:44px;font-size:14px}
+.lesson{min-height:52px}
 </style>
 </head>
 <body>
@@ -360,7 +374,7 @@ img.emoji{height:1.15em;width:1.15em;margin:0 .05em 0 .1em;vertical-align:-.15em
     <div class="stats">
       <div class="stat"><b id="h-done">2</b><span>درس مكتمل</span></div>
       <div class="stat"><b id="h-total">16</b><span>درس إجمالي</span></div>
-      <div class="stat"><b>3⚡</b><span>أيام متتالية</span></div>
+      <div class="stat"><b id="h-streak">0⚡</b><span>أيام متتالية</span></div>
     </div>
   </div>
 
@@ -425,12 +439,12 @@ img.emoji{height:1.15em;width:1.15em;margin:0 .05em 0 .1em;vertical-align:-.15em
   <div class="file">
     <div class="file-ic" style="background:rgba(59,130,246,.12)">🎞️</div>
     <div class="file-body"><b>لقطة أكشن خام.mp4</b><span>فيديو · 42 ميجا · 60fps</span></div>
-    <button class="dl" onclick="toast('التحميل شكلي لسه في النسخة التجريبية')">⬇</button>
+    <button class="dl soon" onclick="toast('ملفات التدريب قريباً، لسه مش جاهزة')">⬇</button>
   </div>
   <div class="file">
     <div class="file-ic" style="background:rgba(124,58,237,.12)">♪</div>
     <div class="file-body"><b>موسيقى تدريب.mp3</b><span>صوت · 3 ميجا</span></div>
-    <button class="dl" onclick="toast('التحميل شكلي لسه في النسخة التجريبية')">⬇</button>
+    <button class="dl soon" onclick="toast('ملفات التدريب قريباً، لسه مش جاهزة')">⬇</button>
   </div>
 
   <h2>❓ اختبار فتح الدرس التالي</h2>
@@ -480,26 +494,19 @@ img.emoji{height:1.15em;width:1.15em;margin:0 .05em 0 .1em;vertical-align:-.15em
   </div>
 
   <div class="stats">
-    <div class="stat"><b>3&nbsp;<span style="color:var(--amber)"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg></span></b><span>أيام متتالية</span></div>
+    <div class="stat"><b><span id="a-streak">0</span>&nbsp;<span style="color:var(--amber)"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg></span></b><span>أيام متتالية</span></div>
     <div class="stat"><b id="a-ratio">2/16</b><span>درس مكتمل</span></div>
     <div class="stat"><b id="a-pct">13%</b><span>تقدمك الكلي</span></div>
   </div>
 
   <h2>سلسلة الأسبوع</h2>
-  <div class="streak-days">
-    <div class="sday done today"><i><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg></i>السبت</div>
-    <div class="sday"><i>·</i>الأحد</div>
-    <div class="sday"><i>·</i>الاثنين</div>
-    <div class="sday"><i>·</i>الثلاثاء</div>
-    <div class="sday"><i>·</i>الأربعاء</div>
-    <div class="sday done"><i><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M20 6 9 17l-5-5'/></svg></i>الخميس</div>
-    <div class="sday done"><i><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M20 6 9 17l-5-5'/></svg></i>الجمعة</div>
-  </div>
+  <p class="sub" id="streak-sub" style="margin:-6px 0 0"></p>
+  <div class="streak-days" id="streak"></div>
 
   <h2>الإنجازات&nbsp;<span style="color:var(--amber)"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/></svg></span></h2>
   <div class="ach-grid">
     <div class="ach" id="ach1"><div class="a-ic" style="background:rgba(16,185,129,.15);color:var(--green)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><circle cx='6' cy='6' r='3'/><path d='M8.12 8.12 12 12'/><path d='M20 4 8.12 15.88'/><circle cx='6' cy='18' r='3'/><path d='M14.8 14.8 20 20'/></svg></div><div><b>أول قصّة</b><span>كمّلت أول درس</span></div></div>
-    <div class="ach" id="ach2"><div class="a-ic" style="background:rgba(245,158,11,.15);color:var(--amber)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg></div><div><b>3 أيام ورا بعض</b><span>سلسلة 3 أيام</span></div></div>
+    <div class="ach" id="ach2"><div class="a-ic" style="background:rgba(245,158,11,.15);color:var(--amber)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'/></svg></div><div><b>3 أيام ورا بعض</b><span>ذاكر 3 أيام ورا بعض</span></div></div>
     <div class="ach locked" id="ach3"><div class="a-ic" style="background:var(--card2)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/></svg></div><div><b>قناص الاختبارات</b><span>عدّي 5 اختبارات</span></div></div>
     <div class="ach locked" id="ach4"><div class="a-ic" style="background:var(--card2)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M13 2 3 14h9l-1 8 10-12h-9l1-8z'/></svg></div><div><b>محترف السرعة</b><span>كمّل درس Speed Ramping</span></div></div>
     <div class="ach locked" id="ach5"><div class="a-ic" style="background:var(--card2)"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><path d='M22 10v6'/><path d='M2 10l10-5 10 5-10 5z'/><path d='M6 12v5c3 3 9 3 12 0v-5'/></svg></div><div><b>نص الطريق</b><span>كمّل 8 دروس</span></div></div>
@@ -581,6 +588,8 @@ img.emoji{height:1.15em;width:1.15em;margin:0 .05em 0 .1em;vertical-align:-.15em
   <h2>البيانات</h2>
   <div class="form">
     <p class="sub" style="margin:0 0 4px">التقدم والدروس والقوالب محفوظة في المتصفح (LocalStorage). الضبط بيرجع كل حاجة للأصل.</p>
+    <div class="btn-row"><button class="btn ghost" onclick="bkFile()">💾 تحميل ملف</button><button class="btn ghost" onclick="bkPick()">📂 استرجاع من ملف</button></div>
+    <input type="file" id="bk-file" accept=".json,application/json" style="display:none" onchange="bkFileChosen(this)">
     <div class="btn-row"><button class="btn ghost" onclick="bkExport()">📋 نسخة احتياطية</button><button class="btn ghost" onclick="bkImport()">📥 استرجاع</button></div>
     <textarea class="bk" id="bk-txt" style="display:none" placeholder="الصق هنا النسخة الاحتياطية عشان ترجّع تقدمك" spellcheck="false"></textarea>
     <button class="btn block danger" id="ad-reset" onclick="resetAll()">إعادة ضبط كل البيانات</button>
@@ -707,14 +716,30 @@ const BASE=[
    {t:"مشروع: إعلان تجاري قصير",d:"6 د",s:"locked"}]}
 ];
 
-const QUIZ=[
- {q:"إيه فايدة منحنى السرعة (Speed Curve)؟",
-  o:["تغيير حجم الفيديو","التحكم الناعم في تسارع وتباطؤ اللقطة","إضافة ترجمة تلقائية"],a:1},
- {q:"لو عايز تبرز لحظة أكشن، تعمل إيه؟",
-  o:["تبطّئ اللقطة عند لحظة الأكشن","تسرّع الفيديو كله","تقص اللقطة خالص"],a:0},
- {q:"إيه اللي بيمنع الانتقال المفاجئ بين السرعات؟",
-  o:["رفع جودة التصدير","تفعيل خيار الحركة الناعمة (Smooth)","زيادة معدل الإطارات"],a:1}
-];
+
+const QRAW={
+b0_0:[["إيه هو التايم لاين (Timeline)؟","الشريط اللي بترص عليه اللقطات والصوت بالترتيب","مكان بتحفظ فيه الفيديو بعد التصدير","قايمة الخطوط الجاهزة"],["لما تستورد فيديو، بيروح فين الأول؟","لمكتبة الملفات (Media) وبعدين تسحبه للتايم لاين","على طول للتصدير","بيتمسح من الموبايل"],["ليه ننظم الملفات في فولدرات وأسماء واضحة؟","عشان نلاقيها بسرعة ومتضيعش","عشان الجودة تزيد","عشان الفيديو يبقى أقصر"]],
+b0_1:[["الـ Jump Cut معناه إيه؟","قص الحتت الميتة والسكتات عشان الإيقاع يبقى أسرع","انتقال تلاشي ناعم بين لقطتين","تكبير الصورة أثناء الكلام"],["أنسب مكان للقص؟","عند السكتة أو التردد في الكلام","في نص الكلمة","في أول ثانية بس"],["لو القفزة بين قطعتين باينة، تعمل إيه؟","تغطيها بزووم خفيف أو لقطة تانية (B-roll)","تسيبها زي ما هي دايماً","تبطّئ الفيديو كله"]],
+b0_2:[["إيه فايدة منحنى السرعة (Speed Curve)؟","التحكم الناعم في تسارع وتباطؤ اللقطة","تغيير حجم الفيديو","إضافة ترجمة تلقائية"],["لو عايز تبرز لحظة أكشن، تعمل إيه؟","تبطّئ اللقطة عند لحظة الأكشن","تسرّع الفيديو كله","تقص اللقطة خالص"],["إيه اللي بيمنع الانتقال المفاجئ بين السرعات؟","تفعيل خيار الحركة الناعمة (Smooth)","رفع جودة التصدير","زيادة معدل الإطارات"]],
+b0_3:[["الترجمة التلقائية (Auto Captions) بتعمل إيه؟","بتكتب الكلام لوحدها، بس لازم تراجعها بإيدك","بتغيّر صوتك","مبتحتاجش مراجعة خالص"],["أنسب مكان للكابشن في الريلز؟","في النص تقريباً بعيد عن الحواف وأزرار المنصة","في أعلى حافة الشاشة","ورا أزرار المنصة تحت خالص"],["إزاي الكابشن يبقى مقروء؟","لون واضح عن الخلفية مع ظل أو خلفية خفيفة","نفس لون الخلفية","لون مختلف لكل كلمة"]],
+b0_4:[["مقاس تصدير الريلز والتيك توك؟","رأسي 9:16","أفقي 16:9","مربع بس"],["معدل الإطارات وقت التصدير؟","نفس اللي صورت بيه (مثلاً 30 لـ 30)","دايماً 120","مش بيفرق خالص"],["أكتر صيغة متوافقة مع المنصات؟","MP4 بكودك H.264","ملف RAW","صورة GIF"]],
+b1_0:[["الانتقال الناعم (Fade) أنسب لإيه؟","المشاهد الهادية","الأكشن السريع بس","الإعلانات القصيرة بس"],["لو كترت الانتقالات في الفيديو؟","بتشتت المشاهد، فاستخدم القليل والمتناسق","الفيديو يبقى أحسن دايماً","محدش بيلاحظ"],["الانتقال بيتحط فين؟","بين لقطتين عند نقطة القص","فوق أول لقطة بس","وقت التصدير"]],
+b1_1:[["الكيفريم (Keyframe) هو إيه؟","نقطة بتسجل قيمة (زي الحجم أو المكان) في لحظة معينة","نوع خط عربي","صيغة تصدير"],["عشان تعمل حركة، محتاج كام كيفريم؟","اتنين على الأقل بقيمتين مختلفتين","واحد بس","مفيش حاجة اسمها كده"],["إيه بيخلي الحركة ناعمة؟","Ease in / out على الكيفريمز","تسريع الفيديو","رفع الصوت"]],
+b1_2:[["الكروما كي (Chroma Key) بيشيل إيه؟","لون معين من الخلفية، غالباً الأخضر","الصوت الزيادة","الحتت الطويلة"],["أنسب إضاءة للخلفية الخضراء؟","إضاءة متساوية من غير ظلال","ضوء قوي على ناحية واحدة بس","ضلمة كاملة"],["لو فضل خط أخضر حوالين الشخص؟","تظبّط إعدادات الحواف (Smooth / Shadow / Intensity)","تمسح الفيديو","تعلّي الصوت"]],
+b1_3:[["أول خطوة في الألوان؟","تصحيح الإضاءة وتوازن الأبيض الأول","تحط فلتر ستايل على طول","تصدّر وخلاص"],["رفع التباين (Contrast) بيعمل إيه؟","بيزوّد الفرق بين الغامق والفاتح","بيعمل الصوت أعلى","بيصغّر حجم الملف"],["ليه نثبّت ستايل ألوان واحد؟","عشان الفيديو يبقى متناسق","عشان الفيديو يطول","عشان الصوت يتحسن"]],
+b2_0:[["عزل الضوضاء (Noise Reduction) بيعمل إيه؟","بيقلل ضجيج الخلفية من الصوت","بيزوّد الضجيج","بيغيّر سرعة الفيديو"],["أحسن طريقة لصوت نضيف؟","تسجّل في مكان هادي وتضيف فلتر الضوضاء","تسجّل جنب شارع وتصلّح بعدين","ترفع الصوت لآخره"],["لو شغّلت الفلتر بقوة زيادة؟","الصوت ممكن يبقى مشوّه وآلي","الصوت يبقى أنضف دايماً","مفيش أي فرق"]],
+b2_1:[["مؤثر الـ Whoosh بيتحط مع إيه؟","حركة أو انتقال سريع","الصمت","الكلام الهادي"],["مستوى المؤثر الصوتي مقارنة بالكلام؟","أقل منه عشان ميغطيش","أعلى منه دايماً","نفس المستوى بالظبط"],["لو حطيت مؤثرات كتير؟","بتشتت وتزعج المشاهد","الفيديو يبقى أحلى","مفيش تأثير"]],
+b2_2:[["الـ Ducking هو إيه؟","تخفيض الموسيقى وقت الكلام","رفع الموسيقى وقت الكلام","حذف الموسيقى خالص"],["مستوى الموسيقى ورا الكلام؟","واطي بوضوح عشان الكلام يتسمع","أعلى من الكلام","مش مهم"],["بعد ما الكلام يخلص؟","الموسيقى ترجع تعلى بالتدريج","تفضل واطية للآخر","تتقطع فجأة"]],
+b3_0:[["أهم حاجة في أول 3 ثواني من الريلز؟","هوك قوي يشد المشاهد","شاشة سودا","اسم القناة بس"],["الطول المناسب للريلز؟","قصير ومركّز، من 15 لـ 30 ثانية تقريباً","ساعة كاملة","ثانية واحدة"],["مقاس الريلز؟","رأسي 9:16","أفقي 16:9","مربع 1:1 بس"]],
+b3_1:[["مقدمة فيديو اليوتيوب لازم تعمل إيه؟","توضّح بسرعة إيه القيمة اللي هيخدها المشاهد","تطوّل الكلام قبل الموضوع","تكون صامتة"],["المقاس المعتاد لفيديو اليوتيوب العادي؟","أفقي 16:9","رأسي 9:16","مربع بس"],["الصورة المصغرة (Thumbnail) مهمة ليه؟","بتشجّع الناس تدوس على الفيديو","بتحسّن الصوت","بتصغّر الملف"]],
+b3_2:[["الإعلان القصير لازم يوصل إيه؟","رسالة واحدة واضحة","عشر رسائل مع بعض","مفيش رسالة"],["إيه اللي بيتحط في آخر الإعلان؟","دعوة لإجراء (CTA) زي اطلب دلوقتي","فيديو تاني مالوش علاقة","شاشة سودا طويلة"],["اسم المنتج واللوجو؟","يبانوا بوضوح في الإعلان","يتخبّوا","مش مهمين"]]
+};
+const GENERIC_RAW=[["إيه اللي بيخلي الفيديو شداد؟","قص الحتت الميتة وإيقاع مظبوط","مدة طويلة من غير قص","صوت عالي بس"],["قبل التصدير تعمل إيه؟","تراجع الفيديو كله من أوله لآخره","تصدّر على طول من غير مراجعة","تمسح المشروع"],["أنسب مقاس للريلز؟","رأسي 9:16","أفقي 16:9","مربع صغير"]];
+function mkQuiz(raw){return raw.map((r,qi)=>{const pos=(qi*2+1)%3;const o=[r[2],r[3]];o.splice(pos,0,r[1]);return{q:r[0],o,a:pos}})}
+const QZ={};Object.keys(QRAW).forEach(k=>QZ[k]=mkQuiz(QRAW[k]));
+const GENERIC=mkQuiz(GENERIC_RAW);
+let CURQ=GENERIC;
+
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const LOCK=`<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:middle'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg>`;
@@ -722,10 +747,11 @@ function lessonIcon(s){return s==='done'?'✔️':s==='current'?'▶':LOCK}
 
 /* ===== state + LocalStorage ===== */
 const KEY='cutcraft.v7';
-const SEED=()=>({done:['b0_0','b0_1'],extra:[],tmpl:[]});
+const SEED=()=>({done:['b0_0','b0_1'],extra:[],tmpl:[],qp:0,days:[]});
 let ST=SEED();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.done)&&Array.isArray(o.extra)&&Array.isArray(o.tmpl))ST=o}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+let SAVEFAIL=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));SAVEFAIL=false}catch(e){if(!SAVEFAIL){SAVEFAIL=true;try{toast('مقدرتش أحفظ تقدمك! خد نسخة احتياطية دلوقتي')}catch(_){}}}}
 let TRACKS=[];
 function build(){
  TRACKS=BASE.map((t,ti)=>({...t,lessons:t.lessons.map((l,li)=>({...l,id:'b'+ti+'_'+li}))
@@ -773,15 +799,17 @@ function renderTracks(elId,compact){
  });
 }
 
-function renderQuiz(){
+function renderQuiz(id){
+ CURQ=QZ[id]||GENERIC;
  const el=document.getElementById('quiz-body');
- el.innerHTML=QUIZ.map((q,qi)=>`
+ el.innerHTML=CURQ.map((q,qi)=>`
   <div class="q">
    <p>${qi+1}. ${q.q}</p>
    ${q.o.map((o,oi)=>`<div class="opt" data-q="${qi}" data-o="${oi}" onclick="pick(${qi},${oi})"><span class="dot"></span>${o}</div>`).join('')}
   </div>`).join('');
 }
 const picked={};
+function picked_reset(){for(const k in picked)delete picked[k];const rr=document.getElementById('quiz-result');if(rr)rr.className='quiz-result';resetQuizBtn()}
 function pick(qi,oi){
  picked[qi]=oi;
  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>e.classList.remove('right','wrong'));
@@ -789,13 +817,13 @@ function pick(qi,oi){
  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>e.classList.toggle('sel',+e.dataset.o===oi));
 }
 function checkQuiz(){
- if(Object.keys(picked).length<QUIZ.length){
+ if(Object.keys(picked).length<CURQ.length){
   const r=document.getElementById('quiz-result');
-  r.className='quiz-result fail';r.textContent='جاوب على الأسئلة التلاتة الأول';
+  r.className='quiz-result fail';r.textContent='جاوب على كل الأسئلة الأول';
   return;
  }
  let score=0;
- QUIZ.forEach((q,qi)=>{
+ CURQ.forEach((q,qi)=>{
   const ok=picked[qi]===q.a;
   if(ok)score++;
   document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(e=>{
@@ -809,14 +837,17 @@ function checkQuiz(){
  if(score>=2){
   const cur=currentLesson();
   const wasCur=cur&&cur.id===playerId;
-  if(wasCur){ST.done.push(playerId);save();build();refreshAll()}
+  ST.qp=(ST.qp||0)+1;markDay();
+  if(wasCur){ST.done.push(playerId)}
+  save();build();refreshAll();
   const nx=currentLesson();
   r.className='quiz-result pass';
-  r.textContent=`أحسنت! ${score}/3`+(wasCur?(nx?` — الدرس اتحسب مكتمل والتالي اتفتح: ${nx.t}`:' — خلّصت كل الدروس المتاحة!'):' — مراجعة ممتازة');
+  r.textContent=`أحسنت! ${score}/${CURQ.length}`+(wasCur?(nx?` — الدرس اتحسب مكتمل والتالي اتفتح: ${nx.t}`:' — خلّصت كل الدروس المتاحة!'):' — مراجعة ممتازة');
+  if(ST.qp%3===0)r.textContent+=' — افتكر تاخد نسخة احتياطية من حسابي';
   btn.dataset.mode='next';btn.textContent=nx?'الدرس التالي ←':'رجوع للمسارات';btn.classList.add('green');
  }else{
   r.className='quiz-result fail';
-  r.textContent=`${score}/3 — محتاج إجابتين صح على الأقل، راجع الملخص وحاول تاني`;
+  r.textContent=`${score}/${CURQ.length} — محتاج إجابتين صح على الأقل، راجع الملخص وحاول تاني`;
  }
 }
 function resetQuizBtn(){const b=document.getElementById('quiz-btn');b.dataset.mode='';b.textContent='تحقّق من الإجابات';b.classList.remove('green')}
@@ -827,7 +858,7 @@ function quizBtn(){
 }
 
 const navMap={home:'n-home',paths:'n-paths',tools:'n-tools',library:'n-library',account:'n-account',admin:'n-account'};
-function go(name){
+function go(name,fromPop){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
  document.getElementById('s-'+name).classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
@@ -835,8 +866,9 @@ function go(name){
  document.getElementById(n).classList.add('on');
  window.scrollTo(0,0);
  try{onGo(name)}catch(e){}
- history.replaceState(null,'','#'+name);
+ try{stopPlay();['intro','vibe'].forEach(k=>{WKSTATE[k].playing=false;walkClear(k)});if(!fromPop){if(('#'+name)!==location.hash)history.pushState(null,'','#'+name)}else history.replaceState(null,'','#'+name)}catch(e){}
 }
+window.addEventListener('popstate',()=>{const n=(location.hash||'#home').slice(1);go(['home','paths','tools','player','library','account','admin'].includes(n)?n:'home',true)});
 let playerId=null,playT=null,playPct=32;
 function fillPlayer(l){
  if(!l){document.getElementById('p-title').textContent='كل الدروس خلصت';return}
@@ -847,6 +879,7 @@ function fillPlayer(l){
  document.getElementById('p-pos').textContent=l.track.title+' · درس '+(l.li+1);
  const nx=allLessons().find(x=>x.s!=='done'&&x.id!==l.id);
  document.getElementById('q-sub').textContent='جاوب صح على الأقل سؤالين عشان '+(l.s==='done'?'تراجع الدرس':'تفتح الدرس التالي');
+ picked_reset();renderQuiz(l.id);
  stopPlay();playPct=32;drawPlay();
 }
 function openPlayer(id){
@@ -876,6 +909,22 @@ function togglePlay(){
 function refreshAll(){
  renderTracks('home-tracks',true);renderTracks('paths-tracks',false);updateStats();renderLib();renderAdmin();emojify(document.getElementById('app'));
 }
+
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function markDay(){const k=dkey(new Date());ST.days=Array.isArray(ST.days)?ST.days:[];if(!ST.days.includes(k))ST.days.push(k);ST.days=ST.days.slice(-60)}
+let STREAK=0;
+function renderStreak(){
+ const el=document.getElementById('streak');if(!el)return;
+ const days=Array.isArray(ST.days)?ST.days:[];let h='',n=0;
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=days.includes(dkey(d));
+  let nm='';try{nm=new Intl.DateTimeFormat('ar-EG',{weekday:'short'}).format(d)}catch(e){nm=''}
+  h+=`<div class="sday${on?' done':''}${i===0?' today':''}"><i>${on?'✓':'·'}</i>${nm}</div>`;}
+ el.innerHTML=h;
+ let st=0;const d=new Date();if(!days.includes(dkey(d)))d.setDate(d.getDate()-1);
+ while(days.includes(dkey(d))){st++;d.setDate(d.getDate()-1)}
+ STREAK=st;const hs=document.getElementById('h-streak');if(hs)hs.textContent=st+'⚡';const as=document.getElementById('a-streak');if(as)as.textContent=st;
+ const se=document.getElementById('streak-sub');if(se)se.textContent=st?`${st} ${st===1?'يوم':'أيام'} ورا بعض`:'خلّص اختبار النهاردة وابدأ سلسلتك';
+}
 function updateStats(){
  const all=allLessons();const total=all.length,done=all.filter(l=>l.s==='done').length;
  const pct=total?Math.round(done/total*100):0;
@@ -885,13 +934,14 @@ function updateStats(){
  const c=currentLesson();
  if(c){set('c-title',c.t);set('c-sub',c.track.title+' · '+c.d.replace(/\s*د$/,'')+' دقائق');document.getElementById('c-bar').style.width='40%';set('c-btn','ابدأ الدرس')}
  else{set('c-title','خلّصت كل الدروس!');set('c-sub','أضف دروس جديدة من لوحة الإدارة');document.getElementById('c-bar').style.width='100%';set('c-btn','المسارات')}
- const xp=done*120,lv=Math.floor(xp/100)+1,nxt=lv*100;
- const nm=lv<3?'متدرب':lv<5?'مونتير مبتدئ':lv<8?'مونتير متوسط':'مونتير محترف';
+ const xp=done*100,lv=Math.floor(xp/300)+1,nxt=lv*300;
+ const nm=lv<2?'متدرب':lv<3?'مونتير مبتدئ':lv<5?'مونتير متوسط':'مونتير محترف';
  set('a-lvl',`المستوى ${lv} · ${nm}`);set('a-xp',`${xp}/${nxt} XP`);
- document.getElementById('a-xpbar').style.width=Math.round((xp-(lv-1)*100)/100*100)+'%';
+ document.getElementById('a-xpbar').style.width=Math.round((xp-(lv-1)*300)/300*100)+'%';
  set('a-xpnote',`فاضل ${nxt-xp} نقطة وتوصل للمستوى ${lv+1}`);
  set('a-ratio',done+'/'+total);set('a-pct',pct+'%');
- const ok=[done>=1,true,false,all.some(l=>l.id==='b0_2'&&l.s==='done'),done>=8,done===total&&total>0];
+ renderStreak();
+ const ok=[done>=1,STREAK>=3,(ST.qp||0)>=5,all.some(l=>l.id==='b0_2'&&l.s==='done'),done>=8,done===total&&total>0];
  ok.forEach((v,i)=>document.getElementById('ach'+(i+1)).classList.toggle('locked',!v));
 }
 const GRADS=['linear-gradient(160deg,#7C3AED,#1E3A8A)','linear-gradient(160deg,#EF4444,#7C2D12)','linear-gradient(160deg,#10B981,#064E3B)','linear-gradient(160deg,#F59E0B,#78350F)','linear-gradient(160deg,#3B82F6,#1E293B)'];
@@ -958,8 +1008,8 @@ const WALKS={
    c:'شرح مصوّر، وتحته ملخص الخطوات تنفّذه إيدك، وملفات تدريب تنزّلها وتطبّق عليها.',
    s:'دوّس على أي درس عشان تفتح صفحته. هتلاقي شرح مصوّر، وتحته ملخص الخطوات مكتوب عشان تنفّذه إيدك في برنامج المونتاج، وملفات تدريب خام تنزّلها وتطبّق عليها اللي اتعلمته.'},
   {t:'الاختبار',sc:'quiz',
-   c:'في آخر كل مسار اختبار قصير. جيب 3 من 4 أو أكتر والدرس يتعلّم مكتمل ويفتح اللي بعده.',
-   s:'في آخر كل مسار فيه اختبار قصير بأسئلة من اللي اتعلمته بالظبط. لو جبت تلاتة من أربعة أو أكتر، الدرس بيتعلّم مكتمل، وبيفتح لك اللي بعده.'},
+   c:'في آخر كل مسار اختبار قصير. جاوب صح على سؤالين من 3 على الأقل والدرس يتعلّم مكتمل ويفتح اللي بعده.',
+   s:'في آخر كل مسار فيه اختبار قصير بأسئلة من اللي اتعلمته بالظبط. لو جاوبت صح على سؤالين من التلاتة على الأقل، الدرس بيتعلّم مكتمل، وبيفتح لك اللي بعده.'},
   {t:'المكتبة وحسابي',sc:'library',
    c:'خطوط ومؤثرات وانتقالات وقوالب جاهزة في المكتبة، ومن «حسابي» تابع مستواك وإنجازاتك.',
    s:'وآخر حاجة: المكتبة وحسابي. المكتبة فيها خطوط عربي ومؤثرات صوتية وانتقالات وقوالب جاهزة تستعين بيها في شغلك. ومن صفحة «حسابي» تتابع مستواك وإنجازاتك، ومنها تدخل على لوحة الإدارة لو حبيت تضيف دروس أو قوالب من عندك.'}
@@ -1571,12 +1621,46 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dip=e;rend
 window.addEventListener('appinstalled',()=>{_dip=null;renderPwa();toast('اتثبّت التطبيق')});
 function pwaInit(){
  renderPwa();
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  if(isHosted()&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{SWSTATE='ready';renderPwa()}).catch(()=>{SWSTATE='fail'});
  }
 }
 
 /* ---------- backup / restore (progress moves with you) ---------- */
+
+function cleanState(o){
+ if(!(o&&typeof o==='object'&&Array.isArray(o.done)))return null;
+ const S=SEED();
+ const ids=new Set();BASE.forEach((t,ti)=>t.lessons.forEach((l,li)=>ids.add('b'+ti+'_'+li)));
+ const ex=(Array.isArray(o.extra)?o.extra:[]).filter(x=>x&&typeof x.id==='string'&&Number.isInteger(x.track)&&x.track>=0&&x.track<BASE.length&&typeof x.t==='string'&&x.t.trim()&&+x.d>=1&&+x.d<=60).map(x=>({id:x.id.slice(0,40),track:x.track,t:x.t.slice(0,60),d:Math.round(+x.d)}));
+ ex.forEach(x=>ids.add(x.id));
+ S.done=o.done.filter(x=>typeof x==='string'&&ids.has(x));
+ S.extra=ex;
+ S.tmpl=(Array.isArray(o.tmpl)?o.tmpl:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.n==='string'&&x.n.trim()).map(x=>({id:x.id.slice(0,40),n:x.n.slice(0,40),m:String(x.m||'قالب مخصص').slice(0,50),g:(Number.isInteger(x.g)&&x.g>=0&&x.g<GRADS.length)?x.g:0,i:(Number.isInteger(x.i)&&x.i>=0&&x.i<ICS.length)?x.i:0}));
+ S.qp=Math.max(0,Math.min(100000,Math.round(+o.qp||0)));
+ S.days=(Array.isArray(o.days)?o.days:[]).filter(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)).slice(-60);
+ if(o.dir&&typeof o.dir==='object')S.dir=o.dir;
+ if(o.cert&&typeof o.cert.name==='string')S.cert={name:o.cert.name.slice(0,40)};
+ return S;
+}
+function applyState(S){ST=S;save();build();refreshAll();fillPlayer(currentLesson());drRestore();certRestore()}
+function bkFile(){
+ try{
+  const b=new Blob([JSON.stringify(ST)],{type:'application/json'});
+  const u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='cutcraft-backup-'+dkey(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);toast('اتحفظ ملف النسخة الاحتياطية');
+ }catch(e){toast('تعذّر حفظ الملف، استخدم النسخ بالنص')}
+}
+function bkPick(){document.getElementById('bk-file').click()}
+function bkFileChosen(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{try{const S=cleanState(JSON.parse(String(r.result)));if(!S)throw 0;applyState(S);toast('اتسترجع التقدم من الملف')}catch(e){toast('الملف ده مش نسخة صالحة')}inp.value=''};
+ r.onerror=()=>toast('مقدرتش أقرأ الملف');
+ r.readAsText(f);
+}
 function bkExport(){
  const t=JSON.stringify(ST);
  const a=document.getElementById('bk-txt');a.style.display='block';a.value=t;a.select();
@@ -1586,21 +1670,16 @@ function bkImport(){
  const a=document.getElementById('bk-txt');a.style.display='block';
  const t=a.value.trim();
  if(!t){toast('الصق النسخة الاحتياطية في الخانة الأول');return}
- try{
-  const o=JSON.parse(t);
-  if(!(o&&Array.isArray(o.done)&&Array.isArray(o.extra)&&Array.isArray(o.tmpl)))throw 0;
-  ST=o;save();build();refreshAll();fillPlayer(currentLesson());drRestore();certRestore();
-  toast('اتسترجع التقدم');
- }catch(e){toast('النسخة دي مش صالحة')}
+ try{const S=cleanState(JSON.parse(t));if(!S)throw 0;applyState(S);toast('اتسترجع التقدم')}catch(e){toast('النسخة دي مش صالحة')}
 }
 function onGo(name){
  if(name==='tools'){if(DRPLAN)drRender();if(document.getElementById('tp-exp').classList.contains('on'))exRender()}
  if(name==='account'){certRender();renderPwa()}
 }
 
-renderQuiz();refreshAll();renderWalks();fillPlayer(currentLesson());window.addEventListener('load',()=>emojify(document.getElementById('app')));
+refreshAll();renderWalks();fillPlayer(currentLesson());window.addEventListener('load',()=>emojify(document.getElementById('app')));
 const h=(location.hash||'#home').slice(1);
-go(['home','paths','tools','player','library','account','admin'].includes(h)?h:'home');
+go(['home','paths','tools','player','library','account','admin'].includes(h)?h:'home',true);
 drRestore();exSync();certRestore();pwaInit();
 </script>
 </body>
