@@ -1,5 +1,5 @@
 /* CutCraft service worker: يشتغل بس لما التطبيق يتحط على موقع https */
-const VER='cutcraft-v15-1';
+const VER='cutcraft-v17-1';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const CDN=/^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{
