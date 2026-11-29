@@ -558,6 +558,7 @@ html.light .hub-in,html.light .hub-chips button,html.light .hub-tg,html.light .c
 <!-- ============ HOME ============ -->
 <section class="screen" id="s-hub"></section>
 <section class="screen" id="s-chat"></section>
+<section class="screen" id="s-quick"></section>
 <section class="screen" id="s-proj"></section>
 <section class="screen" id="s-edit"></section>
 <section class="screen" id="s-home">
@@ -1071,7 +1072,7 @@ function go(name,fromPop){
  try{onGo(name)}catch(e){}
  try{stopPlay();['intro','vibe'].forEach(k=>{WKSTATE[k].playing=false;walkClear(k)});if(!fromPop){if(('#'+name)!==location.hash)history.pushState(null,'','#'+name)}else history.replaceState(null,'','#'+name)}catch(e){}
 }
-window.addEventListener('popstate',()=>{const n=(location.hash||'#home').slice(1);go(['hub','chat','proj','edit','home','paths','tools','player','library','account','admin'].includes(n)?n:'hub',true)});
+window.addEventListener('popstate',()=>{const n=(location.hash||'#home').slice(1);go(['hub','chat','proj','edit','home','paths','tools','player','library','account','admin','quick'].includes(n)?n:'hub',true)});
 let playerId=null,playT=null,playPct=32;
 function fillPlayer(l){
  if(!l){document.getElementById('p-title').textContent='كل الدروس خلصت';return}
@@ -4363,6 +4364,18 @@ go(['hub','chat','proj','edit','home','paths','tools','player','library','accoun
 drRestore();exSync();pwaInit();
 </script>
 <style>
+.qk-ban{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:10px;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(59,130,246,.2));border:1px solid rgba(168,85,247,.45);color:var(--text);font-family:inherit;font-weight:800;font-size:14px;border-radius:14px;padding:12px 14px;cursor:pointer}
+.qk-ban span{font-weight:600;font-size:11.5px;color:var(--muted)}
+.qk-cats{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.qk-row{display:flex;align-items:center;gap:8px}
+.qk-row>span{flex:0 0 72px;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3}
+.qk-row>div{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.qk-row>div::-webkit-scrollbar{display:none}
+.qk-row button{flex:0 0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;border-radius:12px;padding:8px 13px;cursor:pointer;white-space:nowrap}
+#s-quick .chat-log{max-height:36vh;min-height:150px}
+#s-quick .chat-bar{position:static}
+.qk-cats{gap:6px}
+#s-quick{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 #s-account .acc-msg{min-height:calc(100vh - 230px);display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:center;gap:6px}
 .acc-emoji{font-size:44px;margin-bottom:6px}.acc-h{font-size:22px;line-height:1.6;margin:0 0 6px}.acc-p{color:var(--muted);font-size:15px;margin:0 0 22px}.acc-sign{margin-top:34px;font-weight:800;font-size:17px;color:var(--primary)}
 #s-account{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
@@ -4586,6 +4599,69 @@ edTool=async function(k){
  return _tool21(k)};
 })();
 
+</script>
+<script>
+/* ===== مساعد سيحا السريع: أوامر مونتاج جاهزة، بيشتغل محلياً بالقواعد ===== */
+let QKLOG=[];try{QKLOG=JSON.parse(localStorage.getItem('cc.quick1')||'[]').filter(m=>m&&typeof m.h==='string').slice(-60)}catch(e){}
+const QKCATS=[
+ ['✂ قص وسرعة',['قص','قص عند 2 ثانية','قص في النص','سرعة 2x','بطّئ']],
+ ['🎬 موشن وانتقال',['زوم 120%','زوم تدريجي','موشن نبض','موشن هزة','انتقال تلاشي']],
+ ['🎨 ألوان',['سينمائي','أبيض وأسود','دافي','بارد','درامي']],
+ ['🔊 صوت',['وطّي 40%','ارفع الصوت','اكتم','ضيف مزيكا']],
+ ['🔤 كابشن وتصدير',['كابشن "أهلا بيكم"','امسح الكابشن','صدّر الفيديو','تراجع']]
+];
+const QKHOW=[
+ {k:['ابدا','بدايه','بداي','ضيف','اضيف','فيديو','استورد','ارفع'],h:'تبدأ إزاي: افتح المحرر من الزرار تحت، دوس <b>ضيف فيديو</b> واختار الفيديو من جهازك، وبعدها اكتب هنا أي أمر زي <b>زوم 120%</b>.',b:['افتح المحرر']},
+ {k:['صدر','تصدير','احفظ','نزل','حمل','طلع'],h:'تصدير الفيديو: بعد ما تخلّص التعديل اكتب <b>صدّر الفيديو</b> أو افتح المحرر ودوس تصدير. الفيديو بيتحفظ على جهازك.',b:['صدّر الفيديو']},
+ {k:['كابشن','ترجمه','نص','عنوان','كتابه'],h:'الكابشن: اكتب <b>كابشن "النص بتاعك"</b> وأنا أضيفه. تقدر تغيّر شكله وتوقيته من تبويب نص في المحرر.',b:['كابشن "أهلا بيكم"']},
+ {k:['مزيكا','موسيقي','اغنيه','صوت','ميوزك'],h:'الصوت: <b>ضيف مزيكا</b> بيفتح اختيار المزيكا، و<b>وطّي 40%</b> بيخفض الصوت، و<b>اكتم</b> بيسكّت المقطع.',b:['ضيف مزيكا','وطّي 40%']},
+ {k:['الوان','لون','فلتر','سينمايي','تلوين'],h:'الألوان: جرّب <b>سينمائي</b> أو <b>دافي</b> أو <b>أبيض وأسود</b>، ولو مش عاجبك اكتب <b>تراجع</b>.',b:['سينمائي','أبيض وأسود','تراجع']},
+ {k:['قص','تقطيع','قطع','شيل','احذف','امسح'],h:'القص: اكتب <b>قص عند 3 ثواني</b> أو <b>قص في النص</b>. لو غلطت اكتب <b>تراجع</b>.',b:['قص في النص','تراجع']},
+ {k:['سرعه','بطيء','سريع','ابطا','اسرع'],h:'السرعة: <b>سرعة 2x</b> بيسرّع المقطع و<b>بطّئ</b> بيبطّئه.',b:['سرعة 2x','بطّئ']}
+];
+function qkSave(){try{localStorage.setItem('cc.quick1',JSON.stringify(QKLOG.slice(-60)))}catch(e){}}
+function qkAdd(r,h,b){QKLOG.push({r,h,b:b||null});if(QKLOG.length>60)QKLOG.shift();qkSave();qkDraw()}
+function qkBuild(){const s=document.getElementById('s-quick');if(!s||s.dataset.b)return;s.dataset.b=1;
+ s.innerHTML=`<div class="hub chat"><div class="hub-top"><div class="hub-brand"><span class="hub-logo">⚡</span><b>مساعد سيحا السريع</b></div><div class="hub-hb"><button class="hub-tg" onclick="go('chat')" aria-label="رجوع">→</button><button class="hub-tg" onclick="qkClear()" aria-label="مسح المحادثة">🗑</button></div></div>
+ <p class="hub-note" style="margin-top:6px">أوامر مونتاج جاهزة بتشتغل جوه الجهاز، مجانية ومن غير نت أو اشتراك أو مفاتيح. بيفهم المصري وأخطاء الكتابة البسيطة، لكنه مش ذكاء اصطناعي خارجي: بيفهم أوامر المونتاج المحددة بس.</p>
+ <div class="qk-cats" id="qk-cats"></div>
+ <div id="qk-log" class="chat-log"></div>
+ <div class="chat-bar"><div class="hub-in"><input id="qk-q" placeholder="اكتب أمر أو سؤال: إزاي أصدّر؟" autocomplete="off" onkeydown="if(event.key==='Enter')qkSend()"><button onclick="qkSend()" aria-label="ابعت">‹</button></div></div></div>`;
+ document.getElementById('qk-cats').innerHTML=QKCATS.map(c=>`<div class="qk-row"><span>${c[0]}</span><div>${c[1].map(x=>`<button data-q="${esc17a(x)}" onclick="qkRun(this.dataset.q)">${esc17(x)}</button>`).join('')}</div></div>`).join('');
+ qkDraw()}
+function qkDraw(){const l=document.getElementById('qk-log');if(!l)return;
+ if(!QKLOG.length)QKLOG=[{r:'b',h:'أهلاً يا باشا ⚡ دوس على أمر جاهز فوق أو اكتبه بنفسك، وأنا أنفّذه على الفيديو اللي في المحرر. ولو سؤال زي <b>إزاي أصدّر؟</b> هقولك الخطوات.',b:null}];
+ l.innerHTML=QKLOG.map((m,i)=>`<div class="cm ${m.r}">${m.h}${m.b&&i===QKLOG.length-1?`<div class="cm-bs">${m.b.map(x=>`<button class="cm-b" data-q="${esc17a(x)}" onclick="qkRun(this.dataset.q)">${esc17(x)}</button>`).join('')}</div>`:''}</div>`).join('');
+ l.scrollTop=l.scrollHeight}
+function qkClear(){QKLOG=[];try{localStorage.removeItem('cc.quick1')}catch(e){}qkDraw();toast('اتمسحت المحادثة')}
+function qkSend(){const i=document.getElementById('qk-q');const q=(i.value||'').trim();if(!q)return;i.value='';qkRun(q)}
+function qkHow(q){
+ const toks=nz(q).replace(/[^\u0621-\u064Aa-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+ if(/["“”«»]/.test(q))return null;
+ const ask=toks.some(t=>['ازاي','كيف','طريقه','اعمل','ايه','يعني','فين','اتعلم','ساعدني','مساعده','مساعدة'].some(w=>t===w||(w.length>3&&lev(t,w)<=1)));
+ if(!ask)return null;
+ let best=null,bs=0;
+ QKHOW.forEach(o=>{let sc=0;toks.forEach(t=>{if(o.k.some(w=>t===w||(w.length>=4&&t.length>=4&&(t.includes(w)||lev(t,w)<=1))))sc++});if(sc>bs){bs=sc;best=o}});
+ return best}
+async function qkRun(q){
+ q=String(q||'').trim();if(!q)return;
+ if(q==='افتح المحرر'){go('edit');return}
+ qkAdd('u',esc17(q));
+ try{
+  const g=qkHow(q);
+  if(g){qkAdd('b',g.h,g.b);return}
+  const r=await chatExec(q);
+  qkAdd('b',r.h,r.b);
+ }catch(e){qkAdd('b','حصلت مشكلة وأنا بنفّذ: '+esc17(e&&e.message||e))}
+}
+const _go26=go;
+go=function(name,fromPop){_go26(name,fromPop);if(name==='quick'){qkBuild();qkDraw()}};
+navMap.quick='n-chat';
+(function(){const el=document.getElementById('s-chat');})();
+const _cb26=chatBuild;
+chatBuild=function(){_cb26();const hb=document.querySelector('#s-chat .hub-hb');if(hb&&!hb.querySelector('.qk-open'))hb.insertAdjacentHTML('afterbegin','<button class="hub-tg qk-open" onclick="go(\'quick\')" aria-label="مساعد سيحا السريع">⚡</button>');
+ const n=document.getElementById('chat-note');if(n&&!document.getElementById('qk-ban'))n.insertAdjacentHTML('afterend','<button id="qk-ban" class="qk-ban" onclick="go(\'quick\')">⚡ مساعد سيحا السريع <span>أوامر مونتاج جاهزة بضغطة</span></button>')};
+window.addEventListener('popstate',()=>{if((location.hash||'')==='#quick')go('quick',true)});
 </script>
 </body>
 </html>
