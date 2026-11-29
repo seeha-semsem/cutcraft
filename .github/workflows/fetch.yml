@@ -10,9 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for f in index.html manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png; do curl -fsSL "https://lapis-beacon-79h2.here.now/$f" -o "$f"; done
+          for f in index.html manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png; do curl -fsSL "https://united-jungle-dxf7.here.now/$f" -o "$f"; done
           git config user.name seeha-semsem
           git config user.email abdelmasih71@gmail.com
           git add index.html manifest.webmanifest sw.js icon-192.png icon-512.png icon-maskable-512.png
-          git commit -m "update app to v25" || exit 0
+          git commit -m "update app to v26" || exit 0
           git push
